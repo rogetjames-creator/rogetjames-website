@@ -24,6 +24,16 @@ point to the detailed notes file if there is one.
 
 ## Log
 
+### 29 Nov 2026
+- **Roj bug (notes "missing" from SEO):** "SEO" is a Project, not a board. Notes
+  added with + → Note on a project page were saved to no board and no project,
+  so they only showed under Everything. Live data checked (read-only): one note
+  from 29 Nov ("Claude instructions"), saved loose. Fix written in
+  `~/Projects/collection-app` (not live, not committed yet): anything added on a
+  project page now belongs to that project; notes/links/places get a Project
+  picker. Previewed locally only. Waiting for James's OK to publish and to move
+  his note into SEO.
+
 ### 27 Nov 2026 (evening)
 - **SEO work LIVE (James's OK):** structured data (one linked graph per page;
   wall art, sculpture, screens = ROGETjames products), seo-check build guard,
