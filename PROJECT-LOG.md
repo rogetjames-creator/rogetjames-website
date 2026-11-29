@@ -33,6 +33,9 @@ point to the detailed notes file if there is one.
   project page now belongs to that project; notes/links/places get a Project
   picker. Previewed locally only. Waiting for James's OK to publish and to move
   his note into SEO.
+- **Roj — done (James OK'd):** fix live (version 11, commit 7e9e8c3 in
+  collection-app); "Claude instructions" note moved into SEO (only its project
+  changed; text untouched; backup of data taken first).
 
 ### 27 Nov 2026 (evening)
 - **SEO work LIVE (James's OK):** structured data (one linked graph per page;
