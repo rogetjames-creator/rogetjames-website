@@ -121,7 +121,7 @@
 
 [[redirects]]
   from = "/xavier"
-  to = "/screens/wall-decor#xavier"
+  to = "/screens/xavier"
   status = 301
   force = true
 
@@ -519,22 +519,22 @@
 
 [[redirects]]
   from = "/viasi"
-  to = "/screens"
+  to = "/screens/viasi"
   status = 301
 
 [[redirects]]
   from = "/ferlie"
-  to = "/screens"
+  to = "/screens/ferlie"
   status = 301
 
 [[redirects]]
   from = "/vaya"
-  to = "/screens"
+  to = "/screens/vaya"
   status = 301
 
 [[redirects]]
   from = "/roander"
-  to = "/screens"
+  to = "/screens/roander"
   status = 301
 
 [[redirects]]
