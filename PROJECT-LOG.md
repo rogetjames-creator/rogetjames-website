@@ -16,13 +16,29 @@ point to the detailed notes file if there is one.
 
 | Thread | Status | Detail |
 |---|---|---|
-| Roj — formerly "Collection app" (James's own private app, phone + desktop) | LIVE at roj-board.netlify.app (private, password + Touch/Face ID, data in Sydney) | `~/Projects/collection-app` (own folder, NOT this repo); Netlify project `roj-board` |
+| Roj — formerly "Collection app" (James's own private app, phone + desktop) | LIVE at roj-board.netlify.app (private, password + Touch/Face ID, data in Sydney). Book/script brief of 30 Nov waiting — needs a Mac session | `~/Projects/collection-app` (own folder, NOT this repo); Netlify project `roj-board` |
 | Add favourites (website visitors save photos) | Concept — paused, nothing built | `src/_drafts/add-favourites.md` |
 | SEO plan, 4 phases (James's brief, 27 Nov 2026) | Phases 1, 3, 4 + screens popup wording LIVE 27 Nov. Left: spiels for 35 designs (James's words), Phase 2 screen headings parked | report: `~/Desktop/CHAT GPT/seo-check-report.txt` |
 
 ---
 
 ## Log
+
+### 30 Nov 2026
+- **Roj — book & script brief (James, from phone while travelling):** scene
+  stages Idea → Draft → Rewrite → Locked with a drag-between-columns view;
+  scene card fields Act, Characters, Location, POV, length + filters; story
+  map (set-ups → pay-offs, characters → scenes); timeline by act/beat;
+  writing timer with words-written count; project home (total words, scenes
+  per stage, last edited, unattached ideas). Rules: build on what exists, no
+  duplicates; never touch or move existing notes/photos/writing; back up data
+  first; phone screenshots to James before anything goes live. Then put
+  collection-app on GitHub as a private repo so any chat can reach it.
+- **Not started:** the cloud chat could not reach the Mac (no folder shared
+  through Remote Control), could not open roj-board.netlify.app (blocked by
+  its network), and was not allowed to create a new GitHub repo. Nothing in
+  Roj or its data was changed. The brief must run from a desktop chat on the
+  Mac, which can also install gh and create + push the private repo.
 
 ### 29 Nov 2026
 - **Roj bug (notes "missing" from SEO):** "SEO" is a Project, not a board. Notes
