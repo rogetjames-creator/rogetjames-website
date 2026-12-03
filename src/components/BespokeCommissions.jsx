@@ -1732,6 +1732,28 @@ export const SCREEN_DESIGNS_SECTIONED = (() => {
 // another photo of that design; a new title becomes its own design (shown under
 // ALL). Deduped by image src so the same file never appears twice.
 const _normScreen = (s) => (s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+// The big picture in the popup galleries (Screens, Projects, Sculpture,
+// Concrete, Displays). Before Dec 2026, pressing an arrow faded the old photo
+// out, then faded its empty frame straight back in while the next photo was
+// still downloading — so on a phone the old photo reappeared, the frame jumped
+// to the new shape, and only then did the new photo pop in. Now the new photo
+// stays hidden until it has fully arrived, then fades in once, and the photos
+// either side are fetched in advance so the next press is usually instant.
+function StageImage({ src, alt, neighbours = [] }) {
+  const [loadedSrc, setLoadedSrc] = useState(null);
+  const nKey = neighbours.join("|");
+  useEffect(() => {
+    nKey.split("|").filter(Boolean).forEach((u) => { const im = new Image(); im.decoding = "async"; im.src = u; });
+  }, [nKey]);
+  const ready = loadedSrc === src;
+  return (
+    <img src={src} alt={alt} decoding="async"
+      onLoad={() => setLoadedSrc(src)} onError={() => setLoadedSrc(src)}
+      style={{ maxHeight: "68vh", maxWidth: "100%", objectFit: "contain", borderRadius: 12, boxShadow: "0 20px 56px rgba(0,0,0,0.7)",
+        opacity: ready ? 1 : 0, transition: ready ? "opacity 0.22s ease" : "none" }} />
+  );
+}
+
 export function mergeScreenUploads(base, uploads) {
   uploads = (uploads || []).filter((u) => isScreenPhotoAllowed(u.src));
   if (!uploads || !uploads.length) return base;
@@ -2425,9 +2447,9 @@ export function ScreensGalleryModal({ onClose, initialShowCat = false }) {
                 className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/8 hover:bg-white/16 flex items-center justify-center text-cream transition-colors"
                 style={{ fontSize: 20 }}>‹</button>
 
-              <div style={{ transition: "opacity 0.18s, transform 0.18s", opacity: animDir ? 0 : 1, transform: animDir ? `translateX(${animDir > 0 ? 28 : -28}px)` : "none", display: "flex", flexDirection: "column", alignItems: "center", gap: 12, padding: "16px 64px", width: "100%" }}>
-                <img src={cdnIfRaw(displayImg, { w: 1200, q: 80 })} alt={confirmedPhotoDescription(displayImg) || curFlat.name}
-                  style={{ maxHeight: "68vh", maxWidth: "100%", objectFit: "contain", borderRadius: 12, boxShadow: "0 20px 56px rgba(0,0,0,0.7)" }} />
+              <div style={{ transition: "opacity 0.18s, transform 0.18s", opacity: animDir ? 0 : 1, transform: animDir ? `translateX(${animDir > 0 ? -28 : 28}px)` : "none", display: "flex", flexDirection: "column", alignItems: "center", gap: 12, padding: "16px 64px", width: "100%" }}>
+                <StageImage src={cdnIfRaw(displayImg, { w: 1200, q: 80 })} alt={confirmedPhotoDescription(displayImg) || curFlat.name}
+                  neighbours={[gridItems[flatIdx + 1], gridItems[flatIdx - 1]].filter(Boolean).map(it => cdnIfRaw(it.img, { w: 1200, q: 80 }))} />
                 <p className="font-heading font-semibold text-base text-cream/90 tracking-wide">{curFlat.name}</p>
               </div>
 
@@ -2664,9 +2686,9 @@ export function ProjectsGalleryModal({ onClose }) {
               <button onClick={() => navigate(-1)}
                 className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/8 hover:bg-white/16 flex items-center justify-center text-cream transition-colors"
                 style={{ fontSize: 20 }}>‹</button>
-              <div style={{ transition: "opacity 0.18s, transform 0.18s", opacity: animDir ? 0 : 1, transform: animDir ? `translateX(${animDir > 0 ? 28 : -28}px)` : "none", display: "flex", flexDirection: "column", alignItems: "center", gap: 12, padding: "16px 64px", width: "100%" }}>
-                <img src={slides[slideIdx] ?? item.img} alt={confirmedPhotoDescription(slides[slideIdx] ?? item.img) || item.name}
-                  style={{ maxHeight: "68vh", maxWidth: "100%", objectFit: "contain", borderRadius: 12, boxShadow: "0 20px 56px rgba(0,0,0,0.7)" }} />
+              <div style={{ transition: "opacity 0.18s, transform 0.18s", opacity: animDir ? 0 : 1, transform: animDir ? `translateX(${animDir > 0 ? -28 : 28}px)` : "none", display: "flex", flexDirection: "column", alignItems: "center", gap: 12, padding: "16px 64px", width: "100%" }}>
+                <StageImage src={cdnIfRaw(slides[slideIdx] ?? item.img, { w: 1200, q: 80 })} alt={confirmedPhotoDescription(slides[slideIdx] ?? item.img) || item.name}
+                  neighbours={[items[(itemIdx + 1) % total], items[(itemIdx - 1 + total) % total]].filter(Boolean).map(it => cdnIfRaw((it.slides || [it.img])[0], { w: 1200, q: 80 }))} />
                 <p className="font-heading font-semibold text-base text-cream/90 tracking-wide">{item.name}</p>
               </div>
               <button onClick={() => navigate(1)}
@@ -3097,9 +3119,9 @@ export function SculptureGalleryModal({ onClose, items: itemsProp = null, label:
                 className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/8 hover:bg-white/16 flex items-center justify-center text-cream transition-colors"
                 style={{ fontSize: 20 }}>‹</button>
 
-              <div style={{ transition: "opacity 0.18s, transform 0.18s", opacity: animDir ? 0 : 1, transform: animDir ? `translateX(${animDir > 0 ? 28 : -28}px)` : "none", display: "flex", flexDirection: "column", alignItems: "center", gap: 12, padding: "16px 64px", width: "100%" }}>
-                <img src={slides[slideIdx] ?? item.img} alt={confirmedPhotoDescription(slides[slideIdx] ?? item.img) || item.name}
-                  style={{ maxHeight: "68vh", maxWidth: "100%", objectFit: "contain", borderRadius: 12, boxShadow: "0 20px 56px rgba(0,0,0,0.7)" }} />
+              <div style={{ transition: "opacity 0.18s, transform 0.18s", opacity: animDir ? 0 : 1, transform: animDir ? `translateX(${animDir > 0 ? -28 : 28}px)` : "none", display: "flex", flexDirection: "column", alignItems: "center", gap: 12, padding: "16px 64px", width: "100%" }}>
+                <StageImage src={cdnIfRaw(slides[slideIdx] ?? item.img, { w: 1200, q: 80 })} alt={confirmedPhotoDescription(slides[slideIdx] ?? item.img) || item.name}
+                  neighbours={[items[(itemIdx + 1) % total], items[(itemIdx - 1 + total) % total]].filter(Boolean).map(it => cdnIfRaw((it.slides || [it.img])[0], { w: 1200, q: 80 }))} />
                 <p className="font-heading font-semibold text-base text-cream/90 tracking-wide">{item.name}</p>
               </div>
 
