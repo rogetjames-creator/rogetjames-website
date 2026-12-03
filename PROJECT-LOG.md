@@ -16,7 +16,7 @@ point to the detailed notes file if there is one.
 
 | Thread | Status | Detail |
 |---|---|---|
-| Roj — formerly "Collection app" (James's own private app, phone + desktop) | LIVE at roj-board.netlify.app (private, password + Touch/Face ID, data in Sydney). Book/script brief of 30 Nov waiting — needs a Mac session | `~/Projects/collection-app` (own folder, NOT this repo); Netlify project `roj-board` |
+| Roj — formerly "Collection app" (James's own private app, phone + desktop) | LIVE at roj-board.netlify.app (private, password + Touch/Face ID, data in Sydney). Book/script brief of 30 Nov + photo-on-project-cover (3 Dec) waiting — need a Mac session | `~/Projects/collection-app` (own folder, NOT this repo); Netlify project `roj-board` |
 | Add favourites (website visitors save photos) | Concept — paused, nothing built | `src/_drafts/add-favourites.md` |
 | SEO plan, 4 phases (James's brief, 27 Nov 2026) | Phases 1, 3, 4 + screens popup wording LIVE 27 Nov. Left: spiels for 35 designs (James's words), Phase 2 screen headings parked | report: `~/Desktop/CHAT GPT/seo-check-report.txt` |
 
@@ -25,6 +25,11 @@ point to the detailed notes file if there is one.
 ## Log
 
 ### 3 Dec 2026
+- **Roj — project covers (James):** project tiles are plain black boxes with a
+  title. Wanted: once a photo is put in a project, show it on that project's
+  cover. Not started — Roj's files are only on the Mac and no Mac was reachable
+  from the phone chat. Do this in the next Mac session, with the 30 Nov
+  book/script brief.
 - **Gallery arrows on phone (James: picture "reframes/staggers" before the next
   one):** cause found — the photo faded out, its frame faded back in while the
   next photo was still downloading (full-size file, nothing fetched ahead), then
