@@ -24,6 +24,16 @@ point to the detailed notes file if there is one.
 
 ## Log
 
+### 3 Dec 2026
+- **Gallery arrows on phone (James: picture "reframes/staggers" before the next
+  one):** cause found — the photo faded out, its frame faded back in while the
+  next photo was still downloading (full-size file, nothing fetched ahead), then
+  the new photo popped in at a different size. Fixed in Displays, Concrete,
+  Sculpture, Screens and Projects popups: next photo fetched ahead at screen
+  size, stays hidden until ready, fades in once; slide follows arrow direction.
+  On branch `claude/optimistic-babbage-k0jkgw` (commit 4148956) — NOT live,
+  waiting for James to say publish.
+
 ### 30 Nov 2026
 - **Roj — book & script brief (James, from phone while travelling):** scene
   stages Idea → Draft → Rewrite → Locked with a drag-between-columns view;
