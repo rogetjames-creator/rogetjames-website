@@ -31,8 +31,7 @@ point to the detailed notes file if there is one.
   the new photo popped in at a different size. Fixed in Displays, Concrete,
   Sculpture, Screens and Projects popups: next photo fetched ahead at screen
   size, stays hidden until ready, fades in once; slide follows arrow direction.
-  On branch `claude/optimistic-babbage-k0jkgw` (commit 4148956) — NOT live,
-  waiting for James to say publish.
+  James said publish — LIVE 3 Dec 2026 (commit 4148956).
 
 ### 30 Nov 2026
 - **Roj — book & script brief (James, from phone while travelling):** scene
