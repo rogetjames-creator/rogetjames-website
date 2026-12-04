@@ -32,7 +32,7 @@ point to the detailed notes file if there is one.
   carries James's location in its title + photo description: Menora WA,
   Mornington Peninsula Vic, Singleton WA (Libratum, Benin), Leederville WA
   (Outsidein), Woollahra NSW, Kings Park WA, Subiaco WA, Cottesloe WA. Spelling
-  corrected: Peninsula, Kings Park.
+  corrected: Peninsula, Kings Park. Custom Natives renamed Native Collage.
 
 ### 3 Dec 2026
 - **Roj — project covers (James):** project tiles are plain black boxes with a
