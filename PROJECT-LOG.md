@@ -24,6 +24,16 @@ point to the detailed notes file if there is one.
 
 ## Log
 
+### 4 Dec 2026
+- **GREN Free duplicate removed (live):** small upload 1785830593393_896b06 hidden;
+  the full-size gren-free-1.jpg stays in Branches.
+- **Wall Art Custom Creations (live):** Swallows (swallows-install-1.jpg) added as
+  the last piece, kept after uploads; it also stays in Birds. Every piece now
+  carries James's location in its title + photo description: Menora WA,
+  Mornington Peninsular Vic, Singleton WA (Libratum, Benin), Leederville WA
+  (Outsidein), Woollahra NSW, Kings park WA, Subiaco WA, Cottesloe WA. Spelling
+  kept exactly as James wrote it.
+
 ### 3 Dec 2026
 - **Roj — project covers (James):** project tiles are plain black boxes with a
   title. Wanted: once a photo is put in a project, show it on that project's
