@@ -20,6 +20,7 @@ export const MEDIA_SUPPRESS = [
   "1785475106831_bdhita", // NEA — same photo as the hand-placed NEA — Cottesloe in Client Images
   "1792807110346_enfg6v", // Benin inspired — same photo as the hand-placed one in Custom Creations
   "1785732539168_jadg9c", // WATTLE — same photo as the WATTLE Architectural Screen already in Screens
+  "1785830593393_896b06", // GREN Free — small copy of the hand-placed gren-free-1.jpg in Branches
 ];
 
 // Strip the file extension and James's "1200px" style reference tail so a tile
