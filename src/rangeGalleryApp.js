@@ -1098,6 +1098,13 @@ a.dpill{display:inline-block;text-decoration:none}
           }
           if(want===1) openOn(h,di,0);
         }
+        // A hand-placed piece marked "last" stays at the very end, after uploads.
+        const tailFlat=h.r.flat.filter(([dd])=>h.r.designs[dd]&&h.r.designs[dd].last);
+        if(tailFlat.length){
+          const rest=h.r.flat.filter(([dd])=>!(h.r.designs[dd]&&h.r.designs[dd].last));
+          h.r.flat.splice(0,h.r.flat.length,...rest,...tailFlat);
+          [...h.tw.querySelectorAll('.thumb')].forEach(el=>{ const dz=h.r.designs[+el.dataset.d]; if(dz&&dz.last) h.tw.appendChild(el); });
+        }
         h.r.count=h.r.designs.length;
         // The heading's "N designs" was written before the uploads arrived.
         const pc=h.sec.querySelector('.p-count');
