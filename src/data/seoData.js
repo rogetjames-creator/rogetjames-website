@@ -78,9 +78,9 @@ export const WEBSITE = {
 // Roget, and a brand with product. Wall art and sculpture are catalogued, fixed
 // sizes, bought off the shelf. Screen designs are products too — bought as a
 // standard design, or applied to many bespoke projects. All three are marked
-// Product (brand ROGETjames) and VisualArtwork (James Roget, the designer
-// behind the label). No offers block: prices stay behind the postcode gate,
-// so Google shows no price-based rich result — by design.
+// VisualArtwork, made and published by ROGETjames, created by James Roget.
+// NOT Product (changed Dec 2026): Google treats a Product without offers (a
+// price) as an error, and prices stay behind the postcode gate.
 
 // The three materials, as captions spell them.
 export const MATERIALS = ["Corten steel", "stainless steel", "powder-coated aluminium"];
