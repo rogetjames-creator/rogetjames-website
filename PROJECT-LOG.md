@@ -24,6 +24,14 @@ point to the detailed notes file if there is one.
 
 ## Log
 
+### 8 Dec 2026
+- **Search Console "Product snippets" validation failed** (BANKSIA Free Range
+  and every wall art / sculpture / screen design page): marked Product with no
+  price, which Google counts as an error. Fixed on branch
+  `claude/nice-johnson-pmioi7`: now marked as artwork (VisualArtwork), made by
+  ROGETjames, by James Roget. Still a ROGETjames design; no price anywhere.
+  Not live until James says publish; then re-run validation.
+
 ### 4 Dec 2026
 - **GREN Free duplicate removed (live):** small upload 1785830593393_896b06 hidden;
   the full-size gren-free-1.jpg stays in Branches.
