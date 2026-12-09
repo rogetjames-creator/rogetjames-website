@@ -24,6 +24,19 @@ point to the detailed notes file if there is one.
 
 ## Log
 
+### 9 Dec 2026
+- **Phone speed fix (live, commit 8af734d):** Google speed test (Lighthouse,
+  phone) was 26–47, main photo 11–14 s. Cause: the hero preload pointed at
+  Banksia Oldmanis (stale — the slideshow opens on James's GREN Wide
+  replacement), built-in GREN Wide + Rue were fetched then swapped for uploads,
+  the 2nd slide loaded alongside the 1st, all at 1600px; reel posters loaded on
+  page open in 3 sizes. Now: preload is written by prerender from the real
+  opening slide, phones get 800/1200px, 2nd slide waits, reel posters wait for
+  scroll. Live after: speed 61–71, main photo 4–7 s, 58 → 30 pictures on open.
+  SEO 100, Best Practices 100, Accessibility 94 (faint text + heading order —
+  not fixed). Remaining phone delay is the site's code loading before the photo
+  fades in — not started. FeatureWall/SculptureWall are old copies, untouched.
+
 ### 8 Dec 2026
 - **Search Console "Product snippets" validation failed** (BANKSIA Free Range
   and every wall art / sculpture / screen design page): marked Product with no
