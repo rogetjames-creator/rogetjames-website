@@ -25,6 +25,18 @@ point to the detailed notes file if there is one.
 ## Log
 
 ### 9 Dec 2026
+- **Accessibility fixes (live, commit 220faa7), James approved after local
+  check:** footer column headings now level 3 (were h4 under h2; kept as <p
+  role=heading> so the site-wide h3 cream rule doesn't change their look),
+  search box label, top bar wrapped in <header>, phone menu button says
+  open/closed, bigger invisible tap areas on top + footer social icons. Nothing
+  visible changed. Lighthouse accessibility 94 → 96. Still failing: faint text
+  contrast (incl. footer headings at 60% cream, below his 75% rule) — left for
+  James to decide, it changes the look. Prompted by a ChatGPT/Codex "Website
+  Audit" PDF; assessed: no privacy policy page exists (needs James's own words),
+  WebP + layout-shift + email-field claims in it were wrong, most "AI agent
+  readiness" items don't apply. Open decision: robots.txt Content-Signal
+  ai-train=no (protects designs vs AI models learning about him).
 - **Phone speed fix (live, commit 8af734d):** Google speed test (Lighthouse,
   phone) was 26–47, main photo 11–14 s. Cause: the hero preload pointed at
   Banksia Oldmanis (stale — the slideshow opens on James's GREN Wide
