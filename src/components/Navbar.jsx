@@ -179,6 +179,7 @@ export default function Navbar({ quoteCount = 0 }) {
         style={{ background: "linear-gradient(to bottom, rgba(6,5,4,0.6) 0%, rgba(6,5,4,0.28) 45%, transparent 100%)" }}
       />
 
+      <header>
       {/* ── Always-visible strip: wordmark + instagram + pinterest ── */}
       <div className="fixed top-0 left-0 z-[101] flex items-center gap-3 px-5 py-3 pointer-events-none">
         {/* Wordmark */}
@@ -194,7 +195,7 @@ export default function Navbar({ quoteCount = 0 }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Instagram"
-          className="pointer-events-auto text-cream/70 hover:text-cream transition-colors duration-300"
+          className="pointer-events-auto relative text-cream/70 hover:text-cream transition-colors duration-300 after:absolute after:-inset-3 after:content-['']"
           style={{ filter: "drop-shadow(0 1px 4px rgba(0,0,0,0.5))" }}
         >
           <InstagramIcon />
@@ -204,7 +205,7 @@ export default function Navbar({ quoteCount = 0 }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Pinterest"
-          className="pointer-events-auto text-cream/70 hover:text-cream transition-colors duration-300"
+          className="pointer-events-auto relative text-cream/70 hover:text-cream transition-colors duration-300 after:absolute after:-inset-3 after:content-['']"
           style={{ filter: "drop-shadow(0 1px 4px rgba(0,0,0,0.5))" }}
         >
           <PinterestIcon size={16} />
@@ -354,6 +355,8 @@ export default function Navbar({ quoteCount = 0 }) {
             onClick={() => setMobileOpen(!mobileOpen)}
             className="md:hidden ml-auto p-2 rounded-full text-cream/80 hover:text-cream transition-colors duration-300"
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
             <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
               {mobileOpen
@@ -364,9 +367,11 @@ export default function Navbar({ quoteCount = 0 }) {
           </button>
         </div>
       </nav>
+      </header>
 
       {/* Mobile full-screen menu */}
       <div
+        id="mobile-menu"
         ref={menuRef}
         className="fixed inset-0 z-[99] overflow-y-auto"
         style={{ visibility: "hidden", opacity: 0, background: "rgba(6,5,4,0.96)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)" }}

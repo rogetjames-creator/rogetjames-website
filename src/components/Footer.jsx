@@ -87,9 +87,12 @@ export default function Footer() {
           <div className="flex flex-wrap justify-center gap-10 md:gap-16 mt-10">
             {NAV_COLS.map((col) => (
               <div key={col.title}>
-                <h4 className="font-detail text-xs text-cream/60 uppercase tracking-[0.15em] mb-4">
+                {/* Marked as a level-3 heading for screen readers and search tools
+                    (it was an h4 straight after an h2); a <p> so the site-wide
+                    h3 colour rule doesn't change its look. */}
+                <p role="heading" aria-level="3" className="font-detail text-xs text-cream/60 uppercase tracking-[0.15em] mb-4">
                   {col.title}
-                </h4>
+                </p>
                 <ul className="space-y-2.5">
                   {col.links.map((link) => (
                     <li key={link.label}>
@@ -113,7 +116,7 @@ export default function Footer() {
               href="https://instagram.com/rogetjames/"
               target="_blank"
               rel="noopener noreferrer"
-              className="lift-hover w-9 h-9 rounded-lg bg-cream/5 flex items-center justify-center hover:bg-cream/10 transition-colors"
+              className="lift-hover relative w-9 h-9 rounded-lg bg-cream/5 flex items-center justify-center hover:bg-cream/10 transition-colors after:absolute after:-inset-1 after:content-['']"
               aria-label="Instagram"
             >
               <Instagram size={14} className="text-cream/50" />
@@ -122,14 +125,14 @@ export default function Footer() {
               href={PINTEREST_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="lift-hover w-9 h-9 rounded-lg bg-cream/5 flex items-center justify-center hover:bg-cream/10 transition-colors"
+              className="lift-hover relative w-9 h-9 rounded-lg bg-cream/5 flex items-center justify-center hover:bg-cream/10 transition-colors after:absolute after:-inset-1 after:content-['']"
               aria-label="Pinterest"
             >
               <PinterestIcon size={14} className="text-cream/50" />
             </a>
             <a
               href="mailto:james@rogetjames.com"
-              className="lift-hover w-9 h-9 rounded-lg bg-cream/5 flex items-center justify-center hover:bg-cream/10 transition-colors"
+              className="lift-hover relative w-9 h-9 rounded-lg bg-cream/5 flex items-center justify-center hover:bg-cream/10 transition-colors after:absolute after:-inset-1 after:content-['']"
               aria-label="Email"
             >
               <Mail size={14} className="text-cream/50" />

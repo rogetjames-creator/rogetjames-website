@@ -258,6 +258,7 @@ export default function SearchModal({ open, onClose }) {
             ref={inputRef}
             type="text"
             placeholder="Search works, series, materials…"
+            aria-label="Search works, series and materials"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="flex-1 bg-transparent text-cream font-body text-base outline-none placeholder:text-warm-gray/50"
