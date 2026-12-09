@@ -78,8 +78,11 @@ function resetIntro() {
     el.style.rotate = "";
     el.style.scale = "";
   });
-  document.querySelectorAll("[data-prerender-hero]").forEach((el) => {
+  document.querySelectorAll("[data-prerender-hero]").forEach((el, i) => {
     el.style.opacity = "0";
+    // Only the opening photo belongs in the saved page; a second one would be
+    // downloaded alongside it before anyone sees it.
+    if (i > 0) { el.removeAttribute("src"); el.removeAttribute("srcset"); }
   });
   document.querySelectorAll("[data-prerender-strip]").forEach((el) => el.remove());
 }
@@ -104,8 +107,22 @@ async function prerender() {
       // Let content/images settle in the DOM for crawlers.
       await page.waitForTimeout(2000);
       await page.evaluate(resetIntro);
+      const heroImg = await page.evaluate(() => {
+        const el = document.querySelector("img[data-prerender-hero]");
+        return el && el.getAttribute("src") ? { src: el.getAttribute("src"), srcset: el.getAttribute("srcset") || "" } : null;
+      });
       let html = await page.content();
       await page.close();
+      // Point the head's hero preload at the photo the slideshow really opens
+      // on. It was hand-written and went stale when the opening photo was
+      // replaced through /media, so phones fetched a photo nobody saw first.
+      if (file === "index.html" && heroImg) {
+        const esc = (v) => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+        html = html.replace(/<link rel="preload" as="image"[^>]*>/,
+          `<link rel="preload" as="image" href="${esc(heroImg.src)}"` +
+          (heroImg.srcset ? ` imagesrcset="${esc(heroImg.srcset)}" imagesizes="100vw"` : "") +
+          ` fetchpriority="high">`);
+      }
       // The page now carries its real words, so the no-JavaScript summary in
       // the body is a second copy of them — text readers saw the opening
       // twice (SEO brief, Phase 4). Drop it from the prerendered page only;

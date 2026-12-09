@@ -25,6 +25,11 @@ gsap.registerPlugin(ScrollTrigger);
 // hero uploads) is resolved inside the component so replacements and additions
 // apply to the whole slideshow, not just the first slide.
 const BASE_SLIDES = HERO_SLIDES.map((s) => s.src);
+// Phones are sent a narrower photo than desktops (the browser picks from these
+// by screen width). The same list is in the preload tag in index.html — keep
+// them matching or the opening photo is downloaded twice.
+const HERO_WIDTHS = [800, 1200, 1600];
+const heroSrcSet = (src) => HERO_WIDTHS.map((w) => `${netlifyImg(src, { w, q: 82 })} ${w}w`).join(", ");
 
 const INTERVAL = 3000;
 const FADE_DURATION = 1.6;
@@ -120,6 +125,10 @@ export default function Hero() {
   // The very first reveal fades slower and on a soft curve; later slide-to-slide
   // crossfades go back to the quicker linear fade.
   const [firstFadeDone, setFirstFadeDone] = useState(false);
+  // The photos aren't requested until the uploads list has said which photo
+  // opens the slideshow (or 1.5s has passed). Before this, phones downloaded the
+  // built-in GREN Wide and Rue, then threw them away for the uploaded ones.
+  const [slidesReady, setSlidesReady] = useState(false);
   const lenis = useLenis();
 
   // Merge in /media hero uploads: `hero-replace-<key>` swaps that slide's image,
@@ -133,6 +142,7 @@ export default function Hero() {
       fetch("/api/media-list").then((r) => r.json()).catch(() => ({ images: [] })),
     ]).then(([manifest, legacy]) => {
       if (!alive) return;
+      setSlidesReady(true);
       const uploads = [
         ...(Array.isArray(manifest) ? manifest.map((e) => ({ dest: e.destinations || [], src: `/${e.path}`, t: e.createdTime || "", note: e.note || "" })) : []),
         ...(Array.isArray(legacy.images) ? legacy.images.map((i) => ({ dest: i.destinations || [], src: i.src, t: i.createdTime || "" })) : []),
@@ -160,7 +170,8 @@ export default function Hero() {
         addedUploads.map((u) => ({ value: u.src, position: askedPosition(u.note) })),
       ));
     });
-    return () => { alive = false; };
+    const waitCap = setTimeout(() => setSlidesReady(true), 1500);
+    return () => { alive = false; clearTimeout(waitCap); };
   }, []);
 
   // Catch the first photo landing. onLoad covers the normal case; this covers a
@@ -168,7 +179,8 @@ export default function Hero() {
   // timer is a fallback so a slow/failed image can never leave the hero empty.
   useEffect(() => {
     const cached = setTimeout(() => {
-      if (layerRefs.current[0]?.complete) setHeroImageReady(true);
+      const first = layerRefs.current[0];
+      if (first?.complete && first.currentSrc) setHeroImageReady(true);
     }, 0);
     const fallback = setTimeout(() => setHeroImageReady(true), 6000);
     return () => { clearTimeout(cached); clearTimeout(fallback); };
@@ -271,9 +283,11 @@ export default function Hero() {
   useEffect(() => {
     if (!heroImageReady) return;
     const next = (idxRef.current + 1) % slides.length;
-    const src = netlifyImg(slides[next] ?? BASE_SLIDES[0], { w: 1600, q: 82 });
+    const src = slides[next] ?? BASE_SLIDES[0];
     const img = new Image();
-    img.src = src;
+    img.sizes = "100vw";
+    img.srcset = heroSrcSet(src);
+    img.src = netlifyImg(src, { w: 1600, q: 82 });
     preloadRef.current = img;
   }, [active, heroImageReady, slides]);
 
@@ -380,7 +394,11 @@ export default function Hero() {
             key={layer}
             ref={(el) => (layerRefs.current[layer] = el)}
             data-prerender-hero
-            src={netlifyImg(slides[layerIdx[layer]] ?? BASE_SLIDES[0], { w: 1600, q: 82 })}
+            // The second layer waits for the opening photo, so on a phone the
+            // two don't share the connection.
+            src={slidesReady && (layer === 0 || heroImageReady) ? netlifyImg(slides[layerIdx[layer]] ?? BASE_SLIDES[0], { w: 1600, q: 82 }) : undefined}
+            srcSet={slidesReady && (layer === 0 || heroImageReady) ? heroSrcSet(slides[layerIdx[layer]] ?? BASE_SLIDES[0]) : undefined}
+            sizes="100vw"
             alt="ROGETjames — Wall Art & Sculpture"
             aria-hidden={layer !== 0}
             className="absolute inset-0 w-full h-full object-contain"

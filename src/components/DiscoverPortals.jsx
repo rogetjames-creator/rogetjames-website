@@ -549,7 +549,7 @@ export function MiniPortal({ portal, size = 166, hideLabel = false, onOpen = nul
                 // it a blocked reel leaves a black circle instead of a picture.
                 // Through the resizer like everything else — sent whole these are
                 // megabytes of thumbnail for a 170px circle.
-                <video key={v.src} src={near && loaded.has(i) ? circleReel(v.src) : undefined} poster={v.poster ? portalImg(v.poster) : undefined} preload={near && loaded.has(i) ? "auto" : "none"} autoPlay muted loop playsInline
+                <video key={v.src} src={near && loaded.has(i) ? circleReel(v.src) : undefined} poster={near && v.poster ? portalImg(v.poster) : undefined} preload={near && loaded.has(i) ? "auto" : "none"} autoPlay muted loop playsInline
                   ref={el => { if (el) el.muted = true; }}
                   className="absolute inset-0 w-full h-full object-cover"
                   style={{ opacity: i === cur ? 1 : 0, transition: "opacity 1.8s ease" }} />
