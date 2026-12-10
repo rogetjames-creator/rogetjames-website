@@ -149,6 +149,9 @@ a.dpill{display:inline-block;text-decoration:none}
         <a class="mitem" href="/#process">Process</a>
         <a class="mitem" href="/#contact">Contact</a>
         <div class="mdiv"></div>
+        <a class="mitem" href="/perth">Perth</a>
+        <a class="mitem" href="/melbourne">Melbourne</a>
+        <div class="mdiv"></div>
         <div class="mlabel">Catalogues</div>
         <button class="mitem mcat" data-cat="0" type="button">Wall Art &amp; Screens</button>
         <button class="mitem mcat" data-cat="1" type="button">Sculpture, Light Features &amp; Mirrors</button>

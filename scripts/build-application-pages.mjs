@@ -246,6 +246,7 @@ h1{font-family:var(--heading);font-weight:800;font-size:clamp(28px,4vw,44px);let
 font-family:var(--jost);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
 .btn:hover{background:rgba(158,113,52,.22)}
 footer{padding:56px 0 70px;color:var(--faint);font-family:var(--jost);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px 28px}footer .cities{display:flex;gap:22px;font-family:var(--jost,"Jost",sans-serif);font-size:13px;letter-spacing:.14em;text-transform:uppercase}footer .cities a{color:rgba(242,240,233,.75);text-decoration:none}footer .cities a:hover{color:#CC5833}
 </style><script src="/pin-track.js" defer></script></head><body>
 <header><div class="wrap hdr">
   <a class="mark" href="/">ROGET<i>james</i></a>
@@ -277,7 +278,7 @@ footer{padding:56px 0 70px;color:var(--faint);font-family:var(--jost);font-size:
   </div>` : ""}
   <div class="cta"><a class="btn" href="/screens">All screens</a><a class="btn" href="/#contact">Enquire</a></div>
 </div>
-<footer><div class="wrap"><a href="/screens">&larr; Return to Screens</a></div></footer>
+<footer><div class="wrap"><a href="/screens">&larr; Return to Screens</a><nav class="cities" aria-label="Cities"><a href="/perth">Perth</a><a href="/melbourne">Melbourne</a></nav></div></footer>
 </body></html>`;
 
   mkdirSync(join(DIST, "screens"), { recursive: true });
