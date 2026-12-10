@@ -25,6 +25,12 @@ point to the detailed notes file if there is one.
 ## Log
 
 ### 10 Dec 2026
+- **Perth follow-up (live, commit e45fb56):** /perth "Metal Wall Art",
+  "Sculpture", "Architectural Screens" now link to their galleries (same words,
+  same look). All 141 sitemap pages answer 200; 7-day Netlify 404s are only
+  hacking bots. Google recheck requested: /perth, /screens/custom, /screens,
+  /wall-art, /sculpture. Still needs James: Perth paragraph on screens/gates/
+  fencing in his words; sending the Monument Australia entries.
 - **Perth rankings (James: "get me Perth rankings asap").** Search Console, 3
   months to 7 Dec: Perth searches 317 impressions, 4 clicks, avg pos 18.6;
   metal wall art perth 9.4, perth metal art 8.7, metal sculptures perth 8.3,
