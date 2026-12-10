@@ -408,6 +408,7 @@ text-transform:uppercase;color:var(--clay-lit)}
 .rel .cap b{display:block;font-family:var(--heading);font-weight:500;font-size:14px}
 .rel .cap span{display:block;font-family:var(--jost);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:4px}
 footer{border-top:1px solid var(--rule);padding:34px 0 60px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px 28px}footer .cities{display:flex;gap:22px;font-family:var(--jost,"Jost",sans-serif);font-size:13px;letter-spacing:.14em;text-transform:uppercase}footer .cities a{color:rgba(242,240,233,.75);text-decoration:none}footer .cities a:hover{color:#CC5833}
 footer .back{display:inline-block;font-family:var(--jost);font-size:13px;letter-spacing:.18em;text-transform:uppercase;
 color:var(--cream);border-bottom:1px solid rgba(212,167,92,.5);padding-bottom:4px;transition:color .3s ease,border-color .3s ease}
 footer .back:hover{color:var(--clay-lit);border-color:var(--clay-lit)}
@@ -558,7 +559,7 @@ ${siblings.length ? `<div class="related"><div class="wrap">
   </div>
 </div></div>` : ""}
 
-<footer><div class="wrap"><a class="back" href="${base}/${rangeSlug(range.label)}">← Return to ${esc(range.label)}</a></div></footer>
+<footer><div class="wrap"><a class="back" href="${base}/${rangeSlug(range.label)}">← Return to ${esc(range.label)}</a><nav class="cities" aria-label="Cities"><a href="/perth">Perth</a><a href="/melbourne">Melbourne</a></nav></div></footer>
 ${noPrice ? "" : `<script>
 (function(){
   // The postcode gate. A price is never in the page until a postcode has been

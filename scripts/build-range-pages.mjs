@@ -72,7 +72,8 @@ function rangeBody({ base, parent }, range, seo, imgs) {
     <ul>
       ${items}
     </ul>
-    <p><a href="${base}">All ${esc(parent)} ranges</a></p>`;
+    <p><a href="${base}">All ${esc(parent)} ranges</a></p>
+    <p><a href="/perth">Perth</a> &middot; <a href="/melbourne">Melbourne</a></p>`;
 }
 
 function buildPage(shellHtml, gallery, range, seo, imgs) {

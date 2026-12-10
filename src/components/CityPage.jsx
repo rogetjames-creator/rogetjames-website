@@ -55,6 +55,9 @@ export default function CityPage({ city }) {
     name, region, displayLine, intro, hero, heroSlides, heroMark, heroTypeClass, heroStretch, faq = [],
     suburbs = [], services = [], ctaHeading = null, closingMark = false, craftedIn = null, headingText = null,
   } = city;
+  // With a written heading, the lettering block is a plain box; without one,
+  // the lettering itself stays the <h1>.
+  const HeadingWrap = headingText ? "div" : "h1";
   // Slug used for this city's /media panel keys, so each city page keeps its
   // own set of panel pictures. Falls back to the city name.
   const citySlug = city.slug || name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -157,8 +160,11 @@ export default function CityPage({ city }) {
             <p className="city-eyebrow font-detail text-xs text-cream/70 uppercase tracking-[0.25em] mb-5" style={{ opacity: 0 }}>
               {name}, {region} · Australia-wide studio
             </p>
-            <h1 className="flex flex-col">
-              {headingText && <span className="sr-only">{headingText}</span>}
+            {/* The real heading is the sentence in headingText. The big city
+                name below is lettering only, so it sits outside the <h1> —
+                otherwise Google reads "…Western Australia Perth". */}
+            <HeadingWrap className="flex flex-col">
+              {headingText && <h1 className="sr-only">{headingText}</h1>}
               {heroMark ? (
                 <span className="city-h-1 block text-cream/90 w-[260px] md:w-[440px] lg:w-[540px]" style={{ opacity: 0, filter: "drop-shadow(0 3px 10px rgba(0,0,0,0.45))" }}>
                   {heroMark}
@@ -203,7 +209,7 @@ export default function CityPage({ city }) {
                   {displayLine}
                 </span>
               )}
-            </h1>
+            </HeadingWrap>
             <p
               className="city-sub font-body text-white text-base md:text-lg max-w-2xl mt-6 md:mt-8 leading-relaxed"
               style={{ opacity: 0, textShadow: "0 1px 3px rgba(0,0,0,0.9), 0 2px 10px rgba(0,0,0,0.8)" }}
