@@ -33,8 +33,9 @@ point to the detailed notes file if there is one.
   `perth-seo-links` (commit 7e40da3): Perth + Melbourne links in the gallery
   menu and the footer of every design/piece/range page (1 → 142 pages linking
   to /perth); /perth h1 now just the sentence (the big PERTH lettering moved
-  outside it, looks the same); /perth title adds "Screens". Waiting on James's
-  OK to publish. Still to come from James: a Perth paragraph on screens, gates
+  outside it, looks the same); /perth title adds "Screens". **James said push;
+  published 10 Dec (commit 22ebbb8).** Recheck Search Console ~2–6 weeks later.
+  Local previews with real photos: `node scripts/local-preview.mjs 4322`. Still to come from James: a Perth paragraph on screens, gates
   and fencing in his words. Also suggested: send the Monument Australia entries.
 
 ### 9 Dec 2026
