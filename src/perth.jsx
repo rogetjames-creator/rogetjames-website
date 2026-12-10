@@ -37,8 +37,12 @@ const PERTH = {
     { src: "/images/hero/hero-vasuki.jpg",              title: "VASUKI — Sculpture",       detail: "Placeholder — replace with real Perth project" },
   ],
   services: [
-    "Metal Wall Art", "Sculpture", "Bespoke Commissions",
-    "Architectural Screens", "Public Art", "Facade & Entry Statements",
+    // Same words; three of them now open their gallery.
+    { label: "Metal Wall Art", href: "/wall-art" },
+    { label: "Sculpture", href: "/sculpture" },
+    "Bespoke Commissions",
+    { label: "Architectural Screens", href: "/screens" },
+    "Public Art", "Facade & Entry Statements",
     "Installation — Perth & surrounds",
   ],
   // FAQ — shown on the page and mirrored as FAQPage schema in perth.html.

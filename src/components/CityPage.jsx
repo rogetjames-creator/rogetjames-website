@@ -249,7 +249,11 @@ export default function CityPage({ city }) {
             <SectionTitle>What we make</SectionTitle>
             <ul className="mt-8 flex flex-wrap justify-center gap-x-7 gap-y-2.5">
               {services.map((s, i) => (
-                <li key={i} className="font-heading font-medium text-sm md:text-base text-cream/60">{s}</li>
+                <li key={i} className="font-heading font-medium text-sm md:text-base text-cream/60">
+                  {typeof s === "string" ? s : (
+                    <a href={s.href} className="hover:text-clay transition-colors">{s.label}</a>
+                  )}
+                </li>
               ))}
             </ul>
           </div>
