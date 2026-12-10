@@ -24,6 +24,19 @@ point to the detailed notes file if there is one.
 
 ## Log
 
+### 10 Dec 2026
+- **Perth rankings (James: "get me Perth rankings asap").** Search Console, 3
+  months to 7 Dec: Perth searches 317 impressions, 4 clicks, avg pos 18.6;
+  metal wall art perth 9.4, perth metal art 8.7, metal sculptures perth 8.3,
+  laser cut screens perth 17.4, sculpture perth 36.6. Only the homepage linked
+  to /perth. James approved building 3 fixes, **built, NOT live**, branch
+  `perth-seo-links` (commit 7e40da3): Perth + Melbourne links in the gallery
+  menu and the footer of every design/piece/range page (1 → 142 pages linking
+  to /perth); /perth h1 now just the sentence (the big PERTH lettering moved
+  outside it, looks the same); /perth title adds "Screens". Waiting on James's
+  OK to publish. Still to come from James: a Perth paragraph on screens, gates
+  and fencing in his words. Also suggested: send the Monument Australia entries.
+
 ### 9 Dec 2026
 - **Accessibility fixes (live, commit 220faa7), James approved after local
   check:** footer column headings now level 3 (were h4 under h2; kept as <p
