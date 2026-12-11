@@ -40,6 +40,9 @@ point to the detailed notes file if there is one.
   customised on request to suit barrier requirements; no CAD files (copyright).
 - Note: Google stopped showing FAQ rich results (May 2026) — the value is the
   answer text being readable by Google and AI tools, not a search-result box.
+- Live 11 Dec (verified on rogetjames.com). IndexNow sent the 7 changed pages
+  to Bing & co (log: "sent 7: IndexNow HTTP 200"). Still to do: Google Search
+  Console "Request indexing" for the 7 pages — needs James's Chrome open.
 
 ### 10 Dec 2026
 - **Perth follow-up (live, commit e45fb56):** /perth "Metal Wall Art",
