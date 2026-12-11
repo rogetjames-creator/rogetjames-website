@@ -25,6 +25,8 @@ point to the detailed notes file if there is one.
 ## Log
 
 ### 11 Dec 2026
+- **James — rule:** describe what a thing will do (its abilities) and get his
+  OK BEFORE building it. (Ideas app was built first; described after.)
 - **Ideas app (James: "an app so I can dictate ideas and you summarise"):**
   built as a private Claude page, not on the site and not in Roj (Roj's files
   are only on the Mac): https://claude.ai/artifact/3DZyNV9B7s4XXaEwGhih6A —
