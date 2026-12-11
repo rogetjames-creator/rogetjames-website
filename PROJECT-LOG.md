@@ -25,6 +25,13 @@ point to the detailed notes file if there is one.
 ## Log
 
 ### 11 Dec 2026
+- **Ideas app (James: "an app so I can dictate ideas and you summarise"):**
+  built as a private Claude page, not on the site and not in Roj (Roj's files
+  are only on the Mac): https://claude.ai/artifact/3DZyNV9B7s4XXaEwGhih6A —
+  gold mic, speak, Save → title, points, next steps, tags; search; "Pull
+  together" groups all ideas by theme. Saved to James's Claude account. Roj
+  look (charcoal, gold, cream). Could be folded into Roj's Ideas board later
+  from a Mac session.
 - **FAQ button — live on all 7 indexable pages** (James approved): Home
   (Contact section), Wall Art, Sculpture, Screens, Bespoke Sculpture (top-bar
   pill beside Catalogue), Perth, Melbourne (pill beside "See the full
