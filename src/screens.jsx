@@ -12,8 +12,12 @@
 // (ScreensGalleryModal is left intact — still used by the Screens portal popup.)
 import "./index.css";
 import "./utils/countVisit";
+import { mountFaq } from "./utils/faqBlock";
 import { mountScreensRange } from "./screensRange";
 import { trackGalleryOpen } from "./utils/trackGallery";
 
 trackGalleryOpen("Screens");
 mountScreensRange("screens-root");
+
+// FAQ button in the top bar opens the Q&A — words live in src/data/faq.js (shared with Jai).
+mountFaq("screens", "screens-root");

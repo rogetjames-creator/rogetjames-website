@@ -52,7 +52,7 @@ function SectionTitle({ children }) {
 
 export default function CityPage({ city }) {
   const {
-    name, region, displayLine, intro, hero, heroSlides, heroMark, heroTypeClass, heroStretch, faq = [],
+    name, region, displayLine, intro, hero, heroSlides, heroMark, heroTypeClass, heroStretch, faqKey = null,
     suburbs = [], services = [], ctaHeading = null, closingMark = false, craftedIn = null, headingText = null,
   } = city;
   // With a written heading, the lettering block is a plain box; without one,
@@ -270,29 +270,6 @@ export default function CityPage({ city }) {
         </section>
       )}
 
-      {/* ── FAQ (cities that supply one) ─────────────────── */}
-      {faq.length > 0 && (
-        <section className="bg-studio-grey py-20 md:py-28">
-          <div className="city-reveal max-w-3xl mx-auto px-6 md:px-12">
-            <div className="flex flex-col items-center text-center">
-              <Eyebrow>{name} questions</Eyebrow>
-              <SectionTitle>Frequently asked</SectionTitle>
-            </div>
-            <div className="mt-10 divide-y divide-cream/[0.08] border-y border-cream/[0.08]">
-              {faq.map((f, i) => (
-                <details key={i} className="group py-5" open={i === 0}>
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-heading font-medium text-base md:text-lg text-cream/90">
-                    <h3 className="font-heading font-medium">{f.q}</h3>
-                    <span className="text-clay text-xl transition-transform group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="font-body text-[15px] md:text-base text-cream/80 leading-relaxed mt-3">{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* ── CTA ──────────────────────────────────────────── */}
       <section className="border-t border-cream/[0.07]">
         <div className="city-reveal max-w-7xl mx-auto px-6 md:px-12 py-24 md:py-32 text-center">
@@ -313,6 +290,15 @@ export default function CityPage({ city }) {
             >
               See the full collection
             </a>
+            {faqKey && (
+              <button
+                type="button"
+                data-faq-open={faqKey}
+                className="font-detail text-xs uppercase tracking-[0.2em] text-cream/70 border border-cream/15 rounded-full px-9 py-4 hover:border-clay hover:text-cream transition-colors duration-300 cursor-pointer"
+              >
+                FAQ
+              </button>
+            )}
           </div>
         </div>
       </section>

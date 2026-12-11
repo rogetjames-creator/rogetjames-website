@@ -24,6 +24,21 @@ point to the detailed notes file if there is one.
 
 ## Log
 
+### 11 Dec 2026
+- **FAQ button — live on all 7 indexable pages** (James approved): Home
+  (Contact section), Wall Art, Sculpture, Screens, Bespoke Sculpture (top-bar
+  pill beside Catalogue), Perth, Melbourne (pill beside "See the full
+  collection"). Opens a Q&A panel. James: "All must be the same" — Perth's open
+  FAQ section replaced by the button too.
+- One source for every Q&A: `src/data/faq.js`. Jai (`chat.js`) reads the same
+  file. Hand-written FAQPage blocks removed from `index.html` / `perth.html`;
+  the page adds FAQPage from faq.js and prerender bakes it in.
+- James's policies (Dec 2026): lead time 3–6 weeks (Jai's 4–6 fixed); 316
+  stainless all round, brushed or mill, polished/mirror generally 304; screens
+  customised on request to suit barrier requirements; no CAD files (copyright).
+- Note: Google stopped showing FAQ rich results (May 2026) — the value is the
+  answer text being readable by Google and AI tools, not a search-result box.
+
 ### 10 Dec 2026
 - **Perth follow-up (live, commit e45fb56):** /perth "Metal Wall Art",
   "Sculpture", "Architectural Screens" now link to their galleries (same words,

@@ -2,6 +2,7 @@
 // ROLLBACK: revert this file to `createRoot(...).render(<FeatureWall />)` (FeatureWall.jsx is untouched).
 import "./index.css";
 import "./utils/countVisit";
+import { mountFaq } from "./utils/faqBlock";
 import { mountRangeGallery } from "./rangeGalleryApp";
 import { RANGE_DATA } from "./data/rangeData";
 import { trackGalleryOpen } from "./utils/trackGallery";
@@ -68,3 +69,6 @@ mountRangeGallery({
   upClose: UPCLOSE,
   basePath: "/wall-art",
 });
+
+// FAQ button in the top bar opens the Q&A — words live in src/data/faq.js (shared with Jai).
+mountFaq("wall-art", "wall-art-root");

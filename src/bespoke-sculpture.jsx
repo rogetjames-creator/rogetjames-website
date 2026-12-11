@@ -10,8 +10,12 @@
 //   );
 import "./index.css";
 import "./utils/countVisit";
+import { mountFaq } from "./utils/faqBlock";
 import { mountBespokeSculptureRange } from "./bespokeSculptureRange";
 import { trackGalleryOpen } from "./utils/trackGallery";
 
 trackGalleryOpen("Bespoke Sculpture");
 mountBespokeSculptureRange("bespoke-sculpture-root");
+
+// FAQ button in the top bar opens the Q&A — words live in src/data/faq.js (shared with Jai).
+mountFaq("bespoke-sculpture", "bespoke-sculpture-root");

@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import CityPage from "./components/CityPage";
 import "./index.css";
 import "./utils/countVisit";
+import { mountFaq } from "./utils/faqBlock";
 
 // ── Perth page data ───────────────────────────────────────────
 // Live since 16 September 2026. Copy is James's own.
@@ -45,17 +46,8 @@ const PERTH = {
     "Public Art", "Facade & Entry Statements",
     "Installation — Perth & surrounds",
   ],
-  // FAQ — shown on the page and mirrored as FAQPage schema in perth.html.
-  faq: [
-    { q: "What metals do you work in?",
-      a: "Powdercoated aluminium, Corten steel (weathering rusting steel) and stainless steel. Every piece is made to order." },
-    { q: "Can you design a one-off piece for a Perth project?",
-      a: "Yes. Alongside the curated catalogue, ROGETjames designs bespoke wall art, sculpture and architectural features — including screens and gates — to a project's brief." },
-    { q: "Do you work with architects, builders and developers?",
-      a: "Yes. ROGETjames works directly with architects, interior designers, builders and developers on private residences, display homes, hotels and public spaces." },
-    { q: "Do you deliver and install in Perth?",
-      a: "Yes. Delivery and installation are available across Perth and surrounds — Cottesloe, Dalkeith, Nedlands, Peppermint Grove, City Beach, Applecross, Subiaco, Claremont, Osborne Park, Fremantle and beyond. ROGETjames also delivers to regional WA including Geraldton, Margaret River and Esperance, and ships Australia-wide." },
-  ],
+  // FAQ — opened by the FAQ button; words live in src/data/faq.js (shared with Jai).
+  faqKey: "perth",
   // The page talks to people who specify work, not to homeowners.
   ctaHeading: "Specifying a piece for a Perth project?",
   headingText: "Laser cut metal wall art and sculpture in Perth, Western Australia",
@@ -73,3 +65,5 @@ const PERTH = {
 };
 
 createRoot(document.getElementById("perth-root")).render(<CityPage city={PERTH} />);
+
+mountFaq("perth");

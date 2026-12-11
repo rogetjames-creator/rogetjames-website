@@ -240,6 +240,13 @@ export default function MelbourneCityPage({ city }) {
             >
               See the full collection
             </a>
+            <button
+              type="button"
+              data-faq-open="melbourne"
+              className="font-detail text-xs uppercase tracking-[0.2em] text-cream/70 border border-cream/15 rounded-full px-9 py-4 hover:border-clay hover:text-cream transition-colors duration-300 cursor-pointer"
+            >
+              FAQ
+            </button>
           </div>
         </div>
       </section>

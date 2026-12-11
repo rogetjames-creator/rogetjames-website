@@ -253,6 +253,15 @@ export default function Contact({ quoteItems = [], onRemoveQuoteItem, onQuoteSub
                 </div>
               </div>
             </div>
+
+            {/* FAQ — opens the Q&A panel; words live in src/data/faq.js (shared with Jai) */}
+            <button
+              type="button"
+              data-faq-open="home"
+              className="contact-reveal mt-10 font-detail text-xs uppercase tracking-[0.2em] text-cream/70 border border-cream/15 rounded-full px-9 py-4 hover:border-clay hover:text-cream transition-colors duration-300 cursor-pointer"
+            >
+              FAQ
+            </button>
           </div>
 
           {/* Right: Form / Success */}
