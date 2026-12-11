@@ -43,6 +43,12 @@ point to the detailed notes file if there is one.
 - Live 11 Dec (verified on rogetjames.com). IndexNow sent the 7 changed pages
   to Bing & co (log: "sent 7: IndexNow HTTP 200"). Still to do: Google Search
   Console "Request indexing" for the 7 pages — needs James's Chrome open.
+- **Journal (blog) — idea, not decided:** a section of articles on James's line
+  of work to build SEO (FAQ is short answers; articles rank for whole topics).
+  Proposed first topics: Corten in Australian conditions; Corten vs powdercoat
+  vs 316; sizing wall art; screens as balustrades; James's design thinking.
+  One solid article ~monthly; James talks it through, Claude writes, James
+  approves. James rejects daily AI-generated filler. Waiting on James's go.
 
 ### 10 Dec 2026
 - **Perth follow-up (live, commit e45fb56):** /perth "Metal Wall Art",
