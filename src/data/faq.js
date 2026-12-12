@@ -48,7 +48,7 @@ export const FAQ = {
       },
       {
         q: "Will Corten wall art stain my wall?",
-        a: "Corten leaches rust, mostly in its early weathering phase, and this slows as the patina stabilises. The 30–40 mm wall spacers supplied with each piece hold it off the wall, which helps keep runoff from running down the wall surface. Over hard paving in a rain-exposed spot it will stain the ground — plan for that.",
+        a: "Corten leaches rust, mostly in its early weathering phase, and this slows as the patina stabilises. 30–40 mm wall spacers hold it off the wall, which helps keep runoff from running down the wall surface. Over hard paving in a rain-exposed spot it will stain the ground — plan for that.",
       },
       {
         q: "How long does powdercoated aluminium last outdoors?",
@@ -56,7 +56,7 @@ export const FAQ = {
       },
       {
         q: "Can I install it myself?",
-        a: "A professional installer is recommended, but a reasonably skilled, careful person can install most pieces. Fixings and spacers are included. Carry the piece upright to avoid stressing the design. Installation is available in WA; outside WA pieces are delivered ready to install.",
+        a: "A professional installer is recommended, but a reasonably skilled, careful person can install most pieces. Carry the piece upright to avoid stressing the design. Installation is available in WA; outside WA pieces are delivered ready to install.",
       },
       {
         q: "How long does it take?",
@@ -181,7 +181,7 @@ export const FAQ = {
       },
       {
         q: "Do you deliver to Melbourne?",
-        a: "Yes. Pieces are delivered to your door across Melbourne and Australia-wide, ready to install with fixings and spacers included.",
+        a: "Yes. Pieces are delivered to your door across Melbourne and Australia-wide, ready to install.",
       },
       {
         q: "How long does it take?",

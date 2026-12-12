@@ -524,7 +524,8 @@ footer .back:hover{color:var(--clay-lit);border-color:var(--clay-lit)}
         ${standoffs.length ? `<div id="standoffs" hidden><p class="plab">Stand-offs</p><div class="finishes">
           <button class="chip sel" type="button" data-so="">No stand-offs</button>
           ${standoffs.map((o) => `<button class="chip" type="button" data-so="${o.id}">${esc(o.label)}</button>`).join("\n          ")}
-        </div></div>` : ""}
+        </div></div>
+        <p class="phint" id="soNone" hidden>We do not supply stand-offs for Corten.</p>` : ""}
         ${priced ? `<table class="ptable" id="ptable" hidden>${sizes.map((s, i) =>
           `<tr class="pz" data-i="${i}"><td>${esc(s.label)}</td><td>${esc(s.dims)}</td><td class="price" data-i="${i}"></td></tr>`).join("")}</table>` : ""}
         <p class="pnote" id="pnote" hidden>Fixings &amp; freight to be confirmed.</p>
@@ -604,6 +605,7 @@ ${noPrice ? "" : `<script>
   var finish = null, info = null, size = null, so = null;
   var SO = ${JSON.stringify(standoffs)};
   var soBox = document.getElementById("standoffs");
+  var soNone = document.getElementById("soNone");
   var soChips = [].slice.call(document.querySelectorAll("#standoffs .chip"));
   var money = function(n){ return "A$" + Number(n).toLocaleString("en-AU", n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}); };
   // 4 fixings -> one figure; "4–6" -> the lowest and highest.
@@ -620,10 +622,14 @@ ${noPrice ? "" : `<script>
   function paint(){
     // Never a price before a postcode. Both finishes cost the same, so the
     // finish is only needed for the quote, not to see the prices.
-    if (!PRICED || !locked()) { cells.forEach(function(c){ c.textContent = ""; }); if (ptab) ptab.hidden = true; if (soBox) soBox.hidden = true; note.hidden = true; return; }
+    if (!PRICED || !locked()) { cells.forEach(function(c){ c.textContent = ""; }); if (ptab) ptab.hidden = true; if (soBox) soBox.hidden = true; if (soNone) soNone.hidden = true; note.hidden = true; return; }
     // The price each only appears here, after the postcode, like every price.
     soChips.forEach(function(c){ var o = SO.filter(function(x){ return x.id === c.dataset.so; })[0]; if (o) c.textContent = o.label + " — " + money(o.each) + " each"; });
-    if (soBox) soBox.hidden = false;
+    // No stand-offs with Corten (James, 12 Dec 2026): no option, no cost, none in the quote.
+    var corten = /corten/i.test(finish || "");
+    if (corten && so) { so = null; soChips.forEach(function(x){ x.classList.toggle("sel", !x.dataset.so); }); }
+    if (soBox) soBox.hidden = corten;
+    if (soNone) soNone.hidden = !corten;
     cells.forEach(function(c){
       var row = SIZES[+c.dataset.i] || {};
       var v = info.isWA ? row.wa : row.other;
@@ -637,7 +643,7 @@ ${noPrice ? "" : `<script>
       }
     });
     ptab.hidden = false;
-    note.textContent = so ? "Freight to be confirmed." : "Fixings & freight to be confirmed.";
+    note.textContent = so || corten ? "Freight to be confirmed." : "Fixings & freight to be confirmed.";
     note.hidden = false;
   }
   function setHint(){

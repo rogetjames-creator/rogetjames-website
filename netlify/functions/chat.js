@@ -157,7 +157,7 @@ Key points for clients:
 - Placing a Corten piece over paving in a rain-exposed area will cause rust stains on the ground — this is something to plan for
 - For landscape and garden settings we recommend positioning over a garden bed, soil, or gravel rather than hard paving
 - During the weathering phase, runoff can stain adjacent light-coloured surfaces — allow for this in the installation plan
-- Standard 30–40 mm wall spacers (supplied with the piece) hold it proud of the wall, which also helps prevent rust runoff from leaching directly onto the wall surface
+- Standard 30–40 mm wall spacers hold it proud of the wall, which also helps prevent rust runoff from leaching directly onto the wall surface
 - In coastal Australian environments (exposed beachfront), a sealed finish may be worth considering
 - Corten can be sealed at any stage of the patina process to lock in a particular tone if preferred
 
@@ -208,11 +208,11 @@ Important handling notes:
 Installation steps:
 1. Hold or position the piece against the wall where it will be mounted
 2. Mark the fixing hole positions on the wall
-3. Drill appropriate holes for the supplied fixings, or suitable alternatives
-4. Place the supplied spacers behind the piece — standard spacers are 30–40 mm, holding the piece proud of the wall for the best visual effect (the gap creates shadow that highlights the design) and to allow air circulation. For Corten pieces, this gap also helps prevent rust runoff from leaching onto the wall
+3. Drill appropriate holes for the fixings being used
+4. Place the spacers (stand-offs) behind the piece — standard spacers are 30–40 mm, holding the piece proud of the wall for the best visual effect (the gap creates shadow that highlights the design) and to allow air circulation. For Corten pieces, this gap also helps prevent rust runoff from leaching onto the wall. Stand-offs are an optional extra on powder-coated aluminium wall art; they are NOT included with a piece, and ROGETjames does not supply stand-offs for Corten
 5. Screw in the fixings — once the first mount is secured, the piece will hold its position and remaining fixings can be installed without needing to support the full weight
 
-Most pieces come with all fixings included. If you have questions about installation on a specific wall type, get in touch via email.
+Fixings are not included with a piece. If you have questions about installation on a specific wall type, get in touch via email.
 
 CATALOGUE — DESIGNS & SIZES
 
