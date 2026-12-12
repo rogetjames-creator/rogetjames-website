@@ -503,7 +503,7 @@ footer .back:hover{color:var(--clay-lit);border-color:var(--clay-lit)}
       ${sizes.length ? `<div class="block sizes-block">
         <h2>Sizes</h2>
         <table>${sizes.map((s, i) =>
-          `<tr class="${noPrice ? "" : "sz"}" data-i="${i}"><td>${esc(s.label)}</td><td>${esc(s.dims)}</td><td>${s.fixings ? esc(s.fixings) + (s.each ? " fixings each" : " fixings") : ""}</td></tr>`).join("")}
+          `<tr class="${noPrice ? "" : "sz"}" data-i="${i}"><td>${esc(s.label)}</td><td>${esc(s.dims)}</td><td>${s.fixings ? esc(s.fixings) + " fixings" : ""}</td></tr>`).join("")}
           <tr><td>Customised</td><td>On request</td><td></td></tr>
         </table>
       </div>` : `<div class="block sizes-block"><h2>Sizes</h2><table><tr><td>Customised</td><td>On request</td><td></td></tr></table></div>`}
@@ -554,7 +554,7 @@ footer .back:hover{color:var(--clay-lit);border-color:var(--clay-lit)}
         return INSTALL_TIPS.map((t) => {
           if (t.includes("{fixings}")) {
             if (!f) return "";
-            const line = counts.length > 1 ? `${f} standoffs required, depending on size.` : `${f} standoffs required${sizes.some((z) => z.each) ? " for each piece" : ""}.`;
+            const line = counts.length > 1 ? `Standoffs required: ${sizes.filter((z) => z.fixings).map((z) => `${z.label} ${z.fixings}`).join(", ")}.` : `${f} standoffs required.`;
             return `<li>${esc(line)}</li>`;
           }
           return `<li>${esc(t)}</li>`;

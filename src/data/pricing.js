@@ -54,12 +54,11 @@ export const STANDOFFS = [
 ];
 
 // How many fixings a size takes, lowest and highest: 4 -> [4, 4], "4–6" -> [4, 6].
-// A set counts every piece in it. Nothing on record -> null, never a guess.
+// A set's figure is already the total for every piece. Nothing on record -> null, never a guess.
 export const fixingCount = (tier) => {
   const found = String(tier?.fixings || "").match(/\d+/g);
   if (!found) return null;
-  const pieces = tier.each ? tier.each.length : 1;
-  return [Number(found[0]) * pieces, Number(found[found.length - 1]) * pieces];
+  return [Number(found[0]), Number(found[found.length - 1])];
 };
 
 export const priceFor = (tier) => {
@@ -73,15 +72,17 @@ export const priceFor = (tier) => {
 
 export const PIECE_SIZES = {
   // ── Flowers & Blooms ──────────────────────
+  // Fixings per size: James, 12 Dec 2026 (the catalogue only prints "4 - 6").
   "RUE": [
-    { id: "s", label: "Small",  dims: "Ø 900 mm",  fixings: "4–6", price: 780,   pricePC: 1190 },
-    { id: "m", label: "Medium", dims: "Ø 1100 mm", fixings: "4–6", price: 910,   pricePC: 1320 },
-    { id: "l", label: "Large",  dims: "Ø 1500 mm", fixings: "4–6", price: 1240,  pricePC: 1610 },
+    { id: "s", label: "Small",  dims: "Ø 900 mm",  fixings: 4, price: 780,   pricePC: 1190 },
+    { id: "m", label: "Medium", dims: "Ø 1100 mm", fixings: 4, price: 910,   pricePC: 1320 },
+    { id: "l", label: "Large",  dims: "Ø 1500 mm", fixings: 6, price: 1240,  pricePC: 1610 },
   ],
   // Sold only as the three together, one price for the set (James, 12 Dec 2026).
-  // Single sizes and their prices are on RUE. `each` is the pieces in the set.
+  // Single sizes and their prices are on RUE. `each` is the pieces in the set;
+  // fixings is the total for all three (4 + 4 + 6).
   "RUE the 3rd": [
-    { id: "set", label: "Set of 3", dims: "Ø 900, Ø 1100 and Ø 1500 mm", fixings: "4–6", pricePC: 3500,
+    { id: "set", label: "Set of 3", dims: "Ø 900, Ø 1100 and Ø 1500 mm", fixings: 14, pricePC: 3500,
       each: [
         { label: "Small",  dims: "Ø 900 mm" },
         { label: "Medium", dims: "Ø 1100 mm" },

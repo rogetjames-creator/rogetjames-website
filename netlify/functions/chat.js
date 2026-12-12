@@ -219,8 +219,8 @@ CATALOGUE — DESIGNS & SIZES
 All designs are available in Corten Steel or Aluminium Powder Coated unless noted. Sizes listed are standard catalogue sizes; custom sizing is available on request.
 
 FLOWERS & BLOOMS SERIES
-- RUE: Small Ø 900 mm · Medium Ø 1100 mm · Large Ø 1500 mm (4–6 fixings)
-- RUE the 3rd: a set of 3, sold together — Ø 900 mm, Ø 1100 mm and Ø 1500 mm (4–6 fixings each). For a single size, see RUE.
+- RUE: Small Ø 900 mm (4 fixings) · Medium Ø 1100 mm (4 fixings) · Large Ø 1500 mm (6 fixings)
+- RUE the 3rd: a set of 3, sold together — Ø 900 mm, Ø 1100 mm and Ø 1500 mm (14 fixings in total). For a single size, see RUE.
 - BLOOM: Standard Ø 1800 mm (4 fixings)
 - OLIN: Standard Ø 1100 mm (4 fixings)
 - PETUNIA: Small 1100 mm · Large 1700 mm
