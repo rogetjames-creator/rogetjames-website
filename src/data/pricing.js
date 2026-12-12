@@ -62,10 +62,15 @@ export const PIECE_SIZES = {
     { id: "m", label: "Medium", dims: "Ø 1100 mm", fixings: "4–6", price: 910,   pricePC: 1320 },
     { id: "l", label: "Large",  dims: "Ø 1500 mm", fixings: "4–6", price: 1240,  pricePC: 1610 },
   ],
+  // Sold only as the three together, one price for the set (James, 12 Dec 2026).
+  // Single sizes and their prices are on RUE. `each` is the pieces in the set.
   "RUE the 3rd": [
-    { id: "s", label: "Small",  dims: "Ø 900 mm",  fixings: "4–6", price: 780,   pricePC: 1190 },
-    { id: "m", label: "Medium", dims: "Ø 1100 mm", fixings: "4–6", price: 910,   pricePC: 1320 },
-    { id: "l", label: "Large",  dims: "Ø 1500 mm", fixings: "4–6", price: 1240,  pricePC: 1610 },
+    { id: "set", label: "Set of 3", dims: "Ø 900, Ø 1100 and Ø 1500 mm", fixings: "4–6", pricePC: 3500,
+      each: [
+        { label: "Small",  dims: "Ø 900 mm" },
+        { label: "Medium", dims: "Ø 1100 mm" },
+        { label: "Large",  dims: "Ø 1500 mm" },
+      ] },
   ],
   "BLOOM": [
     { id: "l", label: "Standard", dims: "Ø 1800 mm", fixings: 4 },

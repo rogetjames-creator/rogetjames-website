@@ -112,7 +112,7 @@ function sizesFor(name) {
   // Both prices travel with the size but are never printed into the page —
   // they are read by the gate's script only once a postcode has been entered.
   return tiers.map((t) => ({
-    id: t.id, label: t.label, dims: t.dims, fixings: t.fixings,
+    id: t.id, label: t.label, dims: t.dims, fixings: t.fixings, ...(t.each ? { each: t.each } : {}),
     wa: priceFor(t, "aluminium", true),
     other: priceFor(t, "aluminium", false),
   }));
@@ -159,7 +159,9 @@ function page({ base, parent, kind }, range, design, imgs, siblings) {
   const priced = !noPrice && PRICING_ON;
   const cortenOnly = base === "/sculpture" && !BOTH_FINISH_RANGES.includes(range.label);
   const ratio = imageRatio(photos[0]) || 1;
-  const biggest = sizes.length ? sizes[sizes.length - 1].dims : "";
+  // A set lists the pieces in it (`each`), so its largest piece is the size to quote.
+  const pieces = sizes.flatMap((s) => s.each || [s]);
+  const biggest = pieces.length ? pieces[pieces.length - 1].dims : "";
 
   const title = `${subject} — ${name} | ROGETjames`;
   const summary =
@@ -228,7 +230,7 @@ function page({ base, parent, kind }, range, design, imgs, siblings) {
         artMedium: MATERIAL_OPTIONS.map((m) => m.label).join(", "),
         material: MATERIAL_OPTIONS.map((m) => m.label).join(", "),
         countryOfOrigin: "AU",
-        ...(sizes.length ? { size: sizes.map((s) => `${s.label} — ${s.dims}`).join("; ") } : {}),
+        ...(sizes.length ? { size: pieces.map((s) => `${s.label} — ${s.dims}`).join("; ") } : {}),
       },
     ],
   };
@@ -503,7 +505,7 @@ footer .back:hover{color:var(--clay-lit);border-color:var(--clay-lit)}
         return INSTALL_TIPS.map((t) => {
           if (t.includes("{fixings}")) {
             if (!f) return "";
-            const line = counts.length > 1 ? `${f} standoffs required, depending on size.` : `${f} standoffs required.`;
+            const line = counts.length > 1 ? `${f} standoffs required, depending on size.` : `${f} standoffs required${sizes.some((z) => z.each) ? " for each piece" : ""}.`;
             return `<li>${esc(line)}</li>`;
           }
           return `<li>${esc(t)}</li>`;
@@ -519,7 +521,7 @@ footer .back:hover{color:var(--clay-lit);border-color:var(--clay-lit)}
       ${sizes.length ? `<div class="block sizes-block">
         <h2>Sizes</h2>
         <table>${sizes.map((s, i) =>
-          `<tr class="${noPrice ? "" : "sz"}" data-i="${i}"><td>${esc(s.label)}</td><td>${esc(s.dims)}</td><td>${s.fixings ? esc(s.fixings) + " fixings" : ""}</td><td class="price" data-i="${i}"></td></tr>`).join("")}
+          `<tr class="${noPrice ? "" : "sz"}" data-i="${i}"><td>${esc(s.label)}</td><td>${esc(s.dims)}</td><td>${s.fixings ? esc(s.fixings) + (s.each ? " fixings each" : " fixings") : ""}</td><td class="price" data-i="${i}"></td></tr>`).join("")}
           <tr><td>Customised</td><td>On request</td><td></td><td class="price"></td></tr>
         </table>
       </div>` : `<div class="block sizes-block"><h2>Sizes</h2><table><tr><td>Customised</td><td>On request</td><td></td></tr></table></div>`}
