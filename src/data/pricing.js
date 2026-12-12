@@ -232,9 +232,10 @@ export const PIECE_SIZES = {
   ],
   // Sizes confirmed by James 9 Nov 2026. Prices from the 17 May 2026 site
   // (rogetjames-full) — they had been overwritten with BANKSIA Round's.
+  // Interstate/one price reset by James 12 Dec 2026: $1,800 / $2,200.
   "BANKSIA Rec Landscape": [
-    { id: "s", label: "Small", dims: "1495 × 1142 mm", fixings: 4, price: 1665, pricePC: 2625 },
-    { id: "l", label: "Large", dims: "1956 × 1495 mm", fixings: 4, price: 1990, pricePC: 3050 },
+    { id: "s", label: "Small", dims: "1495 × 1142 mm", fixings: 4, price: 1665, pricePC: 1800 },
+    { id: "l", label: "Large", dims: "1956 × 1495 mm", fixings: 4, price: 1990, pricePC: 2200 },
   ],
   "BANKSIA Oldmanis": [
     { id: "s", label: "Medium", dims: "1190 × 1911 mm", fixings: 6, price: 2650, pricePC: 2650, priceCorten: 1900, priceCortenPC: 1900 },
