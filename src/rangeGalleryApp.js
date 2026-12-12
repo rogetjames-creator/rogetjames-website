@@ -56,7 +56,7 @@ export function mountRangeGallery({ rootId, data, label, noun = "art", section, 
       + ".no-price .sh-block.sh-apps:has(.sh-chip){display:block!important}"
       + ".sh-apps .sh-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}"
       + ".sh-apps a.sh-chip{text-decoration:none}"
-      + ".sh-apps a.sh-chip.sel{color:#f0d9b6;border-color:rgba(212,167,92,.85);background:rgba(158,113,52,.16)}"
+      + ".sh-apps a.sh-chip.sel{color:#fff;border-color:#9e7134;background:#9e7134}"
       + ".sh-lab-alt{opacity:.55}"
       // A design's words, under its pills (Screens): readable, never dark or small.
       + ".sh-text{margin-top:26px;max-width:46ch}"
@@ -83,16 +83,16 @@ export function mountRangeGallery({ rootId, data, label, noun = "art", section, 
 .no-price .intro{height:auto;min-height:100vh;box-sizing:border-box;padding-top:74px;padding-bottom:34px}
 .rpill{font-family:var(--font-detail,inherit);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(237,232,223,.72);background:rgba(237,232,223,.05);border:1px solid rgba(237,232,223,.2);border-radius:999px;padding:5px 12px;cursor:pointer;transition:color .18s,border-color .18s,background .18s;white-space:nowrap;line-height:1}
 .rpill:hover{color:#fff;border-color:rgba(237,232,223,.55);background:rgba(237,232,223,.1)}
-.rpill.upclose{border-color:rgba(158,113,52,.6);color:#d6b483}
+.rpill.upclose{border-color:#9e7134;color:#d6b483}
 .rpill.upclose:hover{border-color:rgba(158,113,52,.9);color:#f0d9b6}
 .dpill.appx.empty{opacity:.45;cursor:default}
-.rpill.rp-open{color:#f0d9b6;border-color:rgba(158,113,52,.7);background:rgba(158,113,52,.12)}
+.rpill.rp-open{color:#fff;border-color:#9e7134;background:#9e7134}
 .designpills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:840px;margin:-4px auto 16px;padding:0 12px}
 .designpills:empty{display:none}
 .dpill{font-family:var(--font-detail,inherit);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(237,232,223,.62);background:rgba(237,232,223,.03);border:1px solid rgba(237,232,223,.14);border-radius:999px;padding:4px 11px;cursor:pointer;transition:color .18s,border-color .18s,background .18s;white-space:nowrap;line-height:1}
 .dpill:hover{color:#fff;border-color:rgba(237,232,223,.5);background:rgba(237,232,223,.1)}
 a.dpill{display:inline-block;text-decoration:none}
-.dpill.active{color:#f0d9b6;border-color:rgba(158,113,52,.7);background:rgba(158,113,52,.1)}
+.dpill.active{color:#fff;border-color:#9e7134;background:#9e7134}
 .dtoggle-wrap{display:flex;justify-content:center;margin:-2px 0 12px}
 .dtoggle-wrap:empty{display:none}
 .dtoggle{cursor:pointer;letter-spacing:.16em}
@@ -237,7 +237,7 @@ a.dpill{display:inline-block;text-decoration:none}
         </div>`}
       </div>
       <div class="sh-block sh-actions">
-        <button class="addq" id="addQ" disabled>Add to quote</button>
+        <button class="addq" id="addQ">Add to quote</button>
         <p class="addq-hint" id="addqHint">Select a finish and a size to add to your quote.</p>
       </div>
     </div>
@@ -728,7 +728,6 @@ a.dpill{display:inline-block;text-decoration:none}
   }
   function updateAddState(){
     const ok=selFinish&&selSize!=null;
-    addQ.disabled=!ok;
     addqHint.textContent = ok ? 'Add this design, finish and size to quote.'
       : !selFinish ? 'Select a finish to add to your quote.' : 'Select a size to add to your quote.';
   }

@@ -308,11 +308,11 @@ h1 .qual.inface{font-family:"${titleFont || "Syne"}",var(--syne);font-weight:400
 .lede a{color:var(--clay-lit);border-bottom:1px solid rgba(212,167,92,.45);padding-bottom:1px}
 .lede a:hover{border-color:var(--clay-lit)}
 .block{margin-top:30px;padding-top:24px;border-top:1px solid var(--rule)}
-.sizes-block{margin-top:28px;padding:22px 22px 8px;border:1px solid rgba(158,113,52,.42);border-radius:14px;
-background:rgba(158,113,52,.06)}
+.sizes-block{margin-top:28px;padding:22px 22px 8px;border:1px solid rgba(255,255,255,.18);border-radius:14px;
+background:rgba(255,255,255,.08)}
 .sizes-block h2{color:var(--clay-lit)}
 .sizes-block table{margin-top:10px}
-.sizes-block td{border-bottom-color:rgba(158,113,52,.20)}
+.sizes-block td,.ptable td{border-bottom-color:rgba(255,255,255,.14)}
 .sizes-block tr:last-child td{border-bottom:none}
 .block h2{font-family:var(--jost);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-weight:400}
 .finishes{display:flex;flex-direction:column;gap:14px;margin-top:16px}
@@ -361,26 +361,27 @@ tr.pz{cursor:pointer}
 .ptable td.price{font-size:15px}
 .ptable tr:last-child td{border-bottom:none}
 tr.pz.sel td{color:var(--clay-lit)}
-.btn{display:inline-block;border:1px solid rgba(158,113,52,.75);color:var(--clay-lit);padding:8px 18px;border-radius:999px;
+/* Pills are solid gold, full strength, always (James): never a see-through wash or a faded look. */
+.btn{display:inline-block;border:1px solid var(--clay);background:var(--clay);color:#fff;padding:8px 18px;border-radius:999px;
 font-family:var(--jost);font-size:10px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
-.btn.solid{background:rgba(158,113,52,.14)}
-.btn:hover{background:rgba(158,113,52,.22)}
+.btn:hover{background:var(--clay-lit);border-color:var(--clay-lit)}
+.charts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .btn-pin{display:inline-flex;align-items:center;gap:8px}
 .btn-pin svg{width:12px;height:12px;fill:currentColor}
-.pricing{margin-top:20px;border:1px solid var(--rule);border-radius:14px;padding:20px;background:rgba(0,0,0,.22);max-width:520px}
+.pricing{margin-top:20px;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:20px;background:rgba(255,255,255,.08);max-width:520px}
 .pricing[hidden]{display:none}
 .plab{font-family:var(--jost);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay-lit)}
 .phint{font-size:13px;color:var(--dim);margin-top:6px;line-height:1.55}
 .finishes{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.chip{font-family:var(--jost);font-size:11px;letter-spacing:.06em;color:var(--dim);border:1px solid rgba(237,232,223,.22);
-border-radius:30px;padding:9px 15px;background:none;cursor:pointer;transition:.2s}
+.chip{font-family:var(--jost);font-size:11px;letter-spacing:.06em;color:var(--cream);border:1px solid rgba(255,255,255,.18);
+border-radius:30px;padding:9px 15px;background:rgba(255,255,255,.08);cursor:pointer;transition:.2s}
 .chip:hover{border-color:rgba(237,232,223,.45);color:var(--cream)}
-.chip.sel{border-color:var(--clay-lit);color:var(--cream);background:rgba(158,113,52,.18)}
+.chip.sel,.chip.sel:hover{border-color:var(--clay);color:#fff;background:var(--clay)}
 #pcForm{display:flex;gap:8px}
 #pcIn{flex:1;min-width:0;background:#0c0b0a;border:1px solid rgba(237,232,223,.18);border-radius:9px;color:var(--cream);
 font-family:var(--body);font-size:14px;padding:11px 13px;letter-spacing:.12em}
 #pcIn:focus{outline:none;border-color:var(--clay-lit)}
-.go{background:rgba(158,113,52,.9);color:#fff;border:none;border-radius:9px;padding:0 18px;cursor:pointer;
+.go{background:var(--clay);color:#fff;border:none;border-radius:9px;padding:0 18px;cursor:pointer;
 font-family:var(--jost);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
 .go:hover{background:var(--clay-lit)}
 .perr{color:#e8a184;font-size:13px;margin-top:8px;min-height:15px}
@@ -394,10 +395,9 @@ tr.sz:hover td{color:var(--cream)}
 tr.sz:hover td:first-child::before{border-color:var(--clay-lit)}
 tr.sz.sel td{color:var(--clay-lit)}
 tr.sz.sel td:first-child::before{border-color:var(--clay-lit);background:var(--clay-lit);box-shadow:inset 0 0 0 2px var(--matt)}
-.addq{width:100%;margin-top:16px;background:rgba(158,113,52,.9);color:#fff;border:none;border-radius:12px;padding:15px;cursor:pointer;
+.addq{width:100%;margin-top:16px;background:var(--clay);color:#fff;border:none;border-radius:12px;padding:15px;cursor:pointer;
 font-family:var(--jost);font-size:11px;letter-spacing:.18em;text-transform:uppercase;transition:.25s}
-.addq:hover:not(:disabled){background:var(--clay-lit)}
-.addq:disabled{opacity:.4;cursor:not-allowed}
+.addq:hover{background:var(--clay-lit)}
 .addq.added{background:#3f6f4a}
 .aqhint{font-size:13px;color:var(--dim);text-align:center;margin-top:10px;line-height:1.5}
 .toquote{display:block;text-align:center;margin-top:10px;font-family:var(--jost);font-size:11px;letter-spacing:.2em;
@@ -514,7 +514,7 @@ footer .back:hover{color:var(--clay-lit);border-color:var(--clay-lit)}
         ${priced ? `<table class="ptable" id="ptable" hidden>${sizes.map((s, i) =>
           `<tr class="pz" data-i="${i}"><td>${esc(s.label)}</td><td>${esc(s.dims)}</td><td class="price" data-i="${i}"></td></tr>`).join("")}</table>` : ""}
         <p class="pnote" id="pnote" hidden>Fixings &amp; freight to be confirmed.</p>
-        <button class="addq" id="addQ" type="button" disabled>Add to quote</button>
+        <button class="addq" id="addQ" type="button">Add to quote</button>
         <p class="aqhint" id="aqhint">Choose a finish and a size to add to your quote.</p>
         <a class="toquote" id="toQuote" href="/#contact" hidden>Go to your quote &rarr;</a>
       </div>`}
@@ -525,8 +525,8 @@ footer .back:hover{color:var(--clay-lit);border-color:var(--clay-lit)}
           ${MATERIAL_COPY.map((m) => `<div class="fin"><span class="sw ${m.id}"></span><div>
             <h3>${esc(m.heading)}</h3><p>${esc(m.text).replace(
               "view the colour chart in Catalogues on the menu",
-              `view the <a href="/catalogues/interpon-colours">Interpon</a> and <a href="/catalogues/dulux-colours">Dulux</a> colour charts`
-            )}</p></div></div>`).join("")}
+              `view the Interpon and Dulux colour charts`
+            )}</p>${m.id === "aluminium" ? `<div class="charts"><a class="btn" href="/catalogues/interpon-colours" target="_blank" rel="noopener">Interpon Colours</a><a class="btn" href="/catalogues/dulux-colours" target="_blank" rel="noopener">Dulux Colours</a></div>` : ""}</div></div>`).join("")}
         </div>
       </details>
 
@@ -654,7 +654,6 @@ ${noPrice ? "" : `<script>
   function basket(){ try { var a = JSON.parse(localStorage.getItem(BKEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function addState(){
     var ok = !!finish && size !== null;
-    addQ.disabled = !ok;
     aqh.textContent = ok ? "Add this design, finish and size to your quote."
       : !finish ? "Choose a finish to add to your quote." : "Choose a size to add to your quote.";
     if (basket().length) toQ.hidden = false;
@@ -666,7 +665,7 @@ ${noPrice ? "" : `<script>
     });
   });
   addQ.addEventListener("click", function(){
-    if (!finish || size === null) return;
+    if (!finish || size === null) { errE.textContent = !finish ? "Choose a finish." : "Choose a size."; return; }
     var t = SIZES[size];
     var mat = /corten/i.test(finish) ? MATS[MATS.length - 1] : MATS[0];
     var items = basket();

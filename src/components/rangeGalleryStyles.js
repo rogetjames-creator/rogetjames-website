@@ -109,7 +109,7 @@ a.logo i{font-family:Georgia,serif;font-style:italic;font-weight:500}
 .sh-opts{display:flex;flex-wrap:wrap;gap:8px}
 .sh-chip{font-size:12px;color:var(--cream-dim);border:1px solid var(--hair);border-radius:30px;padding:8px 14px;background:none;cursor:pointer;transition:.2s;font-family:inherit}
 .sh-chip:hover{border-color:rgba(237,232,223,.4);color:var(--cream)}
-.sh-chip.sel{border-color:var(--gold);color:var(--cream);background:rgba(192,140,70,.16)}
+.sh-chip.sel{border-color:#9e7134;color:#fff;background:#9e7134}
 .gfin{margin:0 0 14px}
 .sh-sizes{display:flex;flex-direction:column;gap:7px}
 .sh-size{display:flex;justify-content:space-between;font-size:13px;color:var(--cream-dim);border-bottom:1px dashed var(--hair);padding-bottom:7px}
@@ -139,7 +139,6 @@ a.logo i{font-family:Georgia,serif;font-style:italic;font-weight:500}
 .sh-actions{margin-top:26px;display:flex;flex-direction:column;gap:9px}
 .addq{width:100%;background:var(--clay);color:#fff;border:none;border-radius:12px;padding:15px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;font-family:inherit;transition:.25s}
 .addq:hover{background:var(--gold)}
-.addq:disabled{opacity:.4;cursor:not-allowed}
 .addq.added{background:#3f6f4a}
 .addq-hint{font-size:11px;color:var(--cream-dim);text-align:center;margin:0}
 /* "More about this design" — to that design's own page. Stays visible on a
