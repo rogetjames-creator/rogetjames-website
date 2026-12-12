@@ -365,12 +365,16 @@ tr.pz{cursor:pointer}
 .ptable td.price small{display:block;font-size:13px;letter-spacing:.02em;color:rgba(237,232,223,.78);white-space:normal;margin-top:2px}
 .ptable td:first-child{width:78px}
 #standoffs{margin-top:6px}
+/* On a phone the dimensions are already in the Sizes box just above. */
+@media(max-width:560px){.ptable td:nth-child(2){display:none}}
 .ptable tr:last-child td{border-bottom:none}
 tr.pz.sel td{color:var(--clay-lit)}
 /* Pills are solid gold, full strength, always (James): never a see-through wash or a faded look. */
 .btn{display:inline-block;border:1px solid var(--clay);background:var(--clay);color:#fff;padding:8px 18px;border-radius:999px;
 font-family:var(--jost);font-size:10px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
 .btn:hover{background:var(--clay-lit);border-color:var(--clay-lit)}
+.fin .raw{color:var(--cream);margin-top:10px}
+.fin h4{font-family:var(--heading);font-weight:500;font-size:14px;margin-top:12px}
 .charts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .btn-pin{display:inline-flex;align-items:center;gap:8px}
 .btn-pin svg{width:12px;height:12px;fill:currentColor}
@@ -536,7 +540,7 @@ footer .back:hover{color:var(--clay-lit);border-color:var(--clay-lit)}
             <h3>${esc(m.heading)}</h3><p>${esc(m.text).replace(
               "view the colour chart in Catalogues on the menu",
               `view the Interpon and Dulux colour charts`
-            )}</p>${m.id === "aluminium" ? `<div class="charts"><a class="btn" href="/catalogues/interpon-colours" target="_blank" rel="noopener">Interpon Colours</a><a class="btn" href="/catalogues/dulux-colours" target="_blank" rel="noopener">Dulux Colours</a></div>` : ""}</div></div>`).join("")}
+            )}</p>${m.supplied ? `<p class="raw">${esc(m.supplied)}</p>` : ""}${(m.patina || []).map((x) => `<h4>${esc(x.label)}</h4><p>${esc(x.text)}</p>`).join("")}${m.id === "aluminium" ? `<div class="charts"><a class="btn" href="/catalogues/interpon-colours" target="_blank" rel="noopener">Interpon Colours</a><a class="btn" href="/catalogues/dulux-colours" target="_blank" rel="noopener">Dulux Colours</a></div>` : ""}</div></div>`).join("")}
         </div>
       </details>
 

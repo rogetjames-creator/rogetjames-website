@@ -150,6 +150,13 @@ export const MATERIAL_COPY = [
     id: "corten",
     heading: "Corten steel",
     text: "Corten Steel develops a unique natural patina that changes as it ages. It is important to note that the Corten steel may leach (drip rust) during the ageing process, and the bright orange tones that can appear initially will stabilise to a deeper, more even, rusted finish.",
+    // James, 12 Dec 2026: supplied raw, with how to activate the patina two ways.
+    // "Natural" is his own FAQ answer. "Accelerated" goes in here once he gives
+    // his method; never publish an invented one.
+    supplied: "Corten is supplied raw.",
+    patina: [
+      { label: "Natural patina", text: "Corten starts to rust on first exposure, then the rust tightens into a protective patina — bright orange, then amber and red, then a dark chocolate brown. The patina typically takes 1–3 years to stabilise, depending on climate and exposure. It can be sealed at any stage to hold a tone." },
+    ],
   },
   {
     id: "aluminium",
