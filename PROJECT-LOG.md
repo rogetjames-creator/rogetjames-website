@@ -29,7 +29,7 @@ point to the detailed notes file if there is one.
   price becomes the interstate price, WA buyers included. Prices have been off
   site-wide since 9 Nov; this turns them back on, behind the postcode step.
   RUE the 3rd is a set of 3 at one set price, sizes listed, no single prices
-  (those are on RUE). Built on branch `one-price` (Mac only, not pushed); NOT
+  (those are on RUE). Built on branch `one-price` (pushed to GitHub as a branch); NOT
   live, goes up only on James's go on Monday. Open: Creeping Fig Autumn small +
   medium have no price yet (show POA); wording "pricing for your area".
 
