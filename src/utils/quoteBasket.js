@@ -5,6 +5,10 @@
 
 const KEY = "roj-quote-basket";
 
+// "Powder coated stand-offs × 4", or nothing when none were chosen.
+export const standoffText = (item) =>
+  item?.standoffs ? `${item.standoffs.label}${item.standoffs.count ? ` × ${item.standoffs.count}` : ""}` : "";
+
 export function loadBasket() {
   try {
     const raw = localStorage.getItem(KEY);

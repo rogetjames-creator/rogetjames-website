@@ -23,7 +23,7 @@ import { fileURLToPath } from "url";
 
 import { RANGE_DATA } from "../src/data/rangeData.js";
 import { SCULPTURE_DATA } from "../src/data/sculptureData.js";
-import { PIECE_SIZES, MATERIAL_OPTIONS, priceFor, checkWA, getState, STATE_NAMES, BOTH_FINISH_RANGES } from "../src/data/pricing.js";
+import { PIECE_SIZES, MATERIAL_OPTIONS, priceFor, STANDOFFS, fixingCount, checkWA, getState, STATE_NAMES, BOTH_FINISH_RANGES } from "../src/data/pricing.js";
 import { PIECE_SEO, RANGE_SUBJECT, HIDDEN_PIECES, BRAND_SPIEL, WALL_ART_SPIEL, SUBJECT_SPIEL, MATERIAL_COPY, INSTALL_TIPS, BOTANY, TITLE_FONT, FULL_TITLE_IN_FACE, FONT_KIT, RANGE_SPIEL, RANGE_BOTANY, RANGE_TITLE, TITLE_OVERRIDE, RANGE_FACE, PIECE_FACE, DEFAULT_FACE } from "../src/data/pieceSeo.js";
 import { PRICING_ON } from "../src/utils/pricingMode.js";
 import { rangeSlug } from "../src/utils/rangeSlug.js";
@@ -113,6 +113,7 @@ function sizesFor(name) {
   // they are read by the gate's script only once a postcode has been entered.
   return tiers.map((t) => ({
     id: t.id, label: t.label, dims: t.dims, fixings: t.fixings, ...(t.each ? { each: t.each } : {}),
+    count: fixingCount(t),
     wa: priceFor(t, "aluminium", true),
     other: priceFor(t, "aluminium", false),
   }));
@@ -157,6 +158,8 @@ function page({ base, parent, kind }, range, design, imgs, siblings) {
   // Prices are switched off site-wide for now (src/utils/pricingMode.js). The
   // quote box stays; only the prices, the postcode and their wording go.
   const priced = !noPrice && PRICING_ON;
+  // Stand-offs are a wall art fixing, and only where the number needed is on record.
+  const standoffs = priced && kind === "wall" && sizes.some((s) => s.count) ? STANDOFFS : [];
   const cortenOnly = base === "/sculpture" && !BOTH_FINISH_RANGES.includes(range.label);
   const ratio = imageRatio(photos[0]) || 1;
   // A set lists the pieces in it (`each`), so its largest piece is the size to quote.
@@ -359,6 +362,9 @@ font-family:var(--jost);font-size:11px;letter-spacing:.2em;text-transform:upperc
 .ptable{margin-top:4px;text-align:left}
 tr.pz{cursor:pointer}
 .ptable td.price{font-size:15px}
+.ptable td.price small{display:block;font-size:13px;letter-spacing:.02em;color:rgba(237,232,223,.78);white-space:normal;margin-top:2px}
+.ptable td:first-child{width:78px}
+#standoffs{margin-top:6px}
 .ptable tr:last-child td{border-bottom:none}
 tr.pz.sel td{color:var(--clay-lit)}
 /* Pills are solid gold, full strength, always (James): never a see-through wash or a faded look. */
@@ -511,6 +517,10 @@ footer .back:hover{color:var(--clay-lit);border-color:var(--clay-lit)}
           <button class="go" type="submit">Show pricing</button>
         </form>` : ""}
         <p class="perr" id="perr"></p>
+        ${standoffs.length ? `<div id="standoffs" hidden><p class="plab">Stand-offs</p><div class="finishes">
+          <button class="chip sel" type="button" data-so="">No stand-offs</button>
+          ${standoffs.map((o) => `<button class="chip" type="button" data-so="${o.id}">${esc(o.label)}</button>`).join("\n          ")}
+        </div></div>` : ""}
         ${priced ? `<table class="ptable" id="ptable" hidden>${sizes.map((s, i) =>
           `<tr class="pz" data-i="${i}"><td>${esc(s.label)}</td><td>${esc(s.dims)}</td><td class="price" data-i="${i}"></td></tr>`).join("")}</table>` : ""}
         <p class="pnote" id="pnote" hidden>Fixings &amp; freight to be confirmed.</p>
@@ -587,7 +597,13 @@ ${noPrice ? "" : `<script>
   var input= document.getElementById("pcIn");
   var chips= [].slice.call(document.querySelectorAll("#finishes .chip"));
   var cells= [].slice.call(document.querySelectorAll("td.price[data-i]"));
-  var finish = null, info = null, size = null;
+  var finish = null, info = null, size = null, so = null;
+  var SO = ${JSON.stringify(standoffs)};
+  var soBox = document.getElementById("standoffs");
+  var soChips = [].slice.call(document.querySelectorAll("#standoffs .chip"));
+  var money = function(n){ return "A$" + Number(n).toLocaleString("en-AU", n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}); };
+  // 4 fixings -> one figure; "4–6" -> the lowest and highest.
+  var span = function(a, b, f){ return a === b ? f(a) : f(a) + " – " + f(b); };
   var rows = [].slice.call(document.querySelectorAll("tr.sz, tr.pz"));
   var addQ = document.getElementById("addQ");
   var aqh  = document.getElementById("aqhint");
@@ -600,13 +616,24 @@ ${noPrice ? "" : `<script>
   function paint(){
     // Never a price before a postcode. Both finishes cost the same, so the
     // finish is only needed for the quote, not to see the prices.
-    if (!PRICED || !locked()) { cells.forEach(function(c){ c.textContent = ""; }); if (ptab) ptab.hidden = true; note.hidden = true; return; }
+    if (!PRICED || !locked()) { cells.forEach(function(c){ c.textContent = ""; }); if (ptab) ptab.hidden = true; if (soBox) soBox.hidden = true; note.hidden = true; return; }
+    // The price each only appears here, after the postcode, like every price.
+    soChips.forEach(function(c){ var o = SO.filter(function(x){ return x.id === c.dataset.so; })[0]; if (o) c.textContent = o.label + " — " + money(o.each) + " each"; });
+    if (soBox) soBox.hidden = false;
     cells.forEach(function(c){
       var row = SIZES[+c.dataset.i] || {};
       var v = info.isWA ? row.wa : row.other;
-      c.textContent = (v || v === 0) ? "A$" + Number(v).toLocaleString() : "POA";
+      var has = v || v === 0, n = so && row.count;
+      c.textContent = !has ? "POA" : n ? span(v + n[0] * so.each, v + n[1] * so.each, money) : money(v);
+      if (so) {
+        var d = document.createElement("small");
+        d.textContent = n ? (has ? money(v) + " + " : "+ ") + span(n[0], n[1], String) + " stand-offs " + span(n[0] * so.each, n[1] * so.each, money)
+                          : "Stand-offs to be confirmed";
+        c.appendChild(d);
+      }
     });
     ptab.hidden = false;
+    note.textContent = so ? "Freight to be confirmed." : "Fixings & freight to be confirmed.";
     note.hidden = false;
   }
   function setHint(){
@@ -640,6 +667,13 @@ ${noPrice ? "" : `<script>
       if (typeof addState === "function") addState();
     });
   });
+  soChips.forEach(function(c){
+    c.addEventListener("click", function(){
+      so = SO.filter(function(x){ return x.id === c.dataset.so; })[0] || null;
+      soChips.forEach(function(x){ x.classList.toggle("sel", x === c); });
+      paint();
+    });
+  });
   if (form) form.addEventListener("submit", function(e){
     e.preventDefault();
     var v = (input.value || "").trim();
@@ -669,10 +703,15 @@ ${noPrice ? "" : `<script>
     var t = SIZES[size];
     var mat = /corten/i.test(finish) ? MATS[MATS.length - 1] : MATS[0];
     var items = basket();
-    var dup = items.some(function(q){ return q.name === PIECE.name && q.size && q.size.id === t.id && q.material && q.material.id === mat.id; });
-    if (!dup) {
+    // What was chosen, never a price: James prices the quote.
+    var n = t.count, fix = so ? { id: so.id, label: so.label, count: n ? span(n[0], n[1], String) : "" } : null;
+    var dup = items.filter(function(q){ return q.name === PIECE.name && q.size && q.size.id === t.id && q.material && q.material.id === mat.id; })[0];
+    if (dup) {
+      dup.standoffs = fix;
+      try { localStorage.setItem(BKEY, JSON.stringify(items)); } catch (e) { /* ignore */ }
+    } else {
       items.push({ id: PIECE.name + "-" + Date.now(), name: PIECE.name, series: PIECE.series,
-                   size: { id: t.id, label: t.label, dims: t.dims, fixings: t.fixings }, material: mat, img: PIECE.img });
+                   size: { id: t.id, label: t.label, dims: t.dims, fixings: t.fixings }, material: mat, standoffs: fix, img: PIECE.img });
       try { localStorage.setItem(BKEY, JSON.stringify(items)); } catch (e) { /* ignore */ }
     }
     addQ.classList.add("added");

@@ -46,6 +46,22 @@ export const MATERIAL_OPTIONS = [
   { id: "corten",    label: "Natural Corten Steel" },
 ];
 
+// Stand-off fixings for wall art, an optional extra on top of the piece: a price
+// each, times the number of fixings that size takes (James, 12 Dec 2026).
+export const STANDOFFS = [
+  { id: "standard", label: "Stand-offs", each: 10 },
+  { id: "powder",   label: "Powder coated stand-offs", each: 12.5 },
+];
+
+// How many fixings a size takes, lowest and highest: 4 -> [4, 4], "4–6" -> [4, 6].
+// A set counts every piece in it. Nothing on record -> null, never a guess.
+export const fixingCount = (tier) => {
+  const found = String(tier?.fixings || "").match(/\d+/g);
+  if (!found) return null;
+  const pieces = tier.each ? tier.each.length : 1;
+  return [Number(found[0]) * pieces, Number(found[found.length - 1]) * pieces];
+};
+
 export const priceFor = (tier) => {
   if (!tier) return null;
   // ONE price for everyone, WA included: the interstate figure (pricePC) — owner directive

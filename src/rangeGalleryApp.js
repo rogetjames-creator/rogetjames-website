@@ -8,7 +8,7 @@ import { netlifyImg } from "./utils/img";
 import CatPageViewer from "./components/CatPageViewer";
 import { RANGE_CSS } from "./components/rangeGalleryStyles";
 import { PIECE_SIZES, SIZE_TIERS, MATERIAL_OPTIONS, priceFor, checkWA, getState, STATE_NAMES } from "./data/pricing";
-import { loadBasket, saveBasket } from "./utils/quoteBasket";
+import { loadBasket, saveBasket, standoffText } from "./utils/quoteBasket";
 import { loadPostcode, savePostcode } from "./utils/postcode";
 import { PRICING_ON } from "./utils/pricingMode";
 import { MEDIA_SUPPRESS } from "./utils/mediaUploads";
@@ -870,7 +870,7 @@ a.dpill{display:inline-block;text-decoration:none}
     qlist.innerHTML='';
     quote.forEach((it,i)=>{
       const row=document.createElement('div'); row.className='qrow';
-      const meta=[it.series, it.material?.label, it.size?`${it.size.label} — ${it.size.dims}`:''].filter(Boolean).join(' &middot; ');
+      const meta=[it.series, it.material?.label, it.size?`${it.size.label} — ${it.size.dims}`:'', standoffText(it)].filter(Boolean).join(' &middot; ');
       row.innerHTML=`<img src="${it.img}" alt="${it.name}"><div class="qmeta"><div class="qn">${it.name}</div><div class="qd">${meta}</div></div><button class="qx" aria-label="Remove">&#10005;</button>`;
       row.querySelector('.qx').addEventListener('click',()=>{ quote.splice(i,1); saveBasket(quote); updateQpill(); renderQuote(); });
       qlist.appendChild(row);

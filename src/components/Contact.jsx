@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { netlifyImg } from "../utils/img";
+import { standoffText } from "../utils/quoteBasket";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Mail, Phone, MapPin, Instagram, Youtube, Upload, X } from "lucide-react";
 import PinterestIcon, { PINTEREST_URL } from "./PinterestIcon";
@@ -372,7 +373,7 @@ export default function Contact({ quoteItems = [], onRemoveQuoteItem, onQuoteSub
                           <div className="flex-1 min-w-0">
                             <p className="font-heading font-semibold text-cream text-sm truncate">{qi.name}</p>
                             <p className="font-detail text-xs text-warm-gray mt-0.5">
-                              {qi.size?.dims} · {qi.material?.label}
+                              {[qi.size?.dims, qi.material?.label, standoffText(qi)].filter(Boolean).join(" · ")}
                             </p>
                           </div>
                           <button
@@ -392,7 +393,7 @@ export default function Contact({ quoteItems = [], onRemoveQuoteItem, onQuoteSub
                   <input
                     type="hidden"
                     name="design_interest"
-                    value={quoteItems.map((qi) => `${qi.name} — ${qi.size?.dims}, ${qi.material?.label}`).join(" | ")}
+                    value={quoteItems.map((qi) => `${qi.name} — ${[qi.size?.dims, qi.material?.label, standoffText(qi)].filter(Boolean).join(", ")}`).join(" | ")}
                   />
                 </div>
 
