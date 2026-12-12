@@ -25,11 +25,13 @@ point to the detailed notes file if there is one.
 ## Log
 
 ### 12 Dec 2026
-- **James — one price for everyone.** Every price becomes the interstate price,
-  WA buyers included. Built on branch `one-price`, on localhost for James to
-  check; NOT live. He said it loads later today, on his go. Creeping Fig Autumn
-  small + medium have no interstate price yet (show POA) — need James's figures.
-  Prices stay behind the postcode step, as before.
+- **James — pricing launches Monday 14 Dec 2026.** One price for everyone: every
+  price becomes the interstate price, WA buyers included. Prices have been off
+  site-wide since 9 Nov; this turns them back on, behind the postcode step.
+  RUE the 3rd is a set of 3 at one set price, sizes listed, no single prices
+  (those are on RUE). Built on branch `one-price` (Mac only, not pushed); NOT
+  live, goes up only on James's go on Monday. Open: Creeping Fig Autumn small +
+  medium have no price yet (show POA); wording "pricing for your area".
 
 ### 11 Dec 2026
 - **James — rule:** describe what a thing will do (its abilities) and get his
