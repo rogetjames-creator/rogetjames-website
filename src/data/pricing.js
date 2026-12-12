@@ -46,12 +46,13 @@ export const MATERIAL_OPTIONS = [
   { id: "corten",    label: "Natural Corten Steel" },
 ];
 
-export const priceFor = (tier, material, isWA) => {
+export const priceFor = (tier) => {
   if (!tier) return null;
-  // Corten (Natural Corten Steel) is priced the SAME as Aluminium (Powder Coated) — owner
-  // directive 2026-08-04. Both finishes therefore return the Aluminium price for the region.
-  const val = isWA ? tier.price : tier.pricePC;
-  return val ?? null;
+  // ONE price for everyone, WA included: the interstate figure (pricePC) — owner directive
+  // 2026-12-12. Corten (Natural Corten Steel) is priced the SAME as Aluminium (Powder Coated)
+  // — owner directive 2026-08-04. A size with no pricePC shows as POA / Enquire; never fall
+  // back to the old WA price.
+  return tier.pricePC ?? null;
 };
 
 export const PIECE_SIZES = {
