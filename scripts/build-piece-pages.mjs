@@ -350,19 +350,23 @@ font-family:var(--jost);font-size:11px;letter-spacing:.2em;text-transform:upperc
 .tips li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;background:var(--clay)}
 .tips a{color:var(--clay-lit);text-decoration:underline;text-underline-offset:3px}
 .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
-.cta-enquire,.cta-price{justify-content:center;margin-top:24px}
-.cta-price{margin-bottom:2px}
+.cta-enquire{justify-content:center;margin-top:24px}
 .pricing{text-align:center}
 .pricing .finishes{justify-content:center}
 .pricing #pcForm{max-width:330px;margin:0 auto}
 .psize{text-align:left}
+#pcForm[hidden],.ptable[hidden]{display:none}
+.ptable{margin-top:4px;text-align:left}
+tr.pz{cursor:pointer}
+.ptable td.price{font-size:15px}
+.ptable tr:last-child td{border-bottom:none}
+tr.pz.sel td{color:var(--clay-lit)}
 .btn{display:inline-block;border:1px solid rgba(158,113,52,.75);color:var(--clay-lit);padding:8px 18px;border-radius:999px;
 font-family:var(--jost);font-size:10px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
 .btn.solid{background:rgba(158,113,52,.14)}
 .btn:hover{background:rgba(158,113,52,.22)}
 .btn-pin{display:inline-flex;align-items:center;gap:8px}
 .btn-pin svg{width:12px;height:12px;fill:currentColor}
-.gate{font-family:var(--jost);font-size:11px;letter-spacing:.1em;color:var(--faint);margin-top:12px;text-transform:uppercase}
 .pricing{margin-top:20px;border:1px solid var(--rule);border-radius:14px;padding:20px;background:rgba(0,0,0,.22);max-width:520px}
 .pricing[hidden]{display:none}
 .plab{font-family:var(--jost);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay-lit)}
@@ -484,6 +488,37 @@ footer .back:hover{color:var(--clay-lit);border-color:var(--clay-lit)}
         `<div><dt>${esc(label)}</dt><dd>${opt && opt.i ? `<i>${esc(value)}</i>` : esc(value)}</dd></div>`).join("")}</dl>` : ""}
       ${(base === "/wall-art" ? [WALL_ART_SPIEL, ...BRAND_SPIEL] : BRAND_SPIEL).map((para) => `<p class="brand">${esc(para)}</p>`).join("")}
 
+      ${/* Order set by James, 12 Dec 2026: spiel, sizes, choice of material, prices, then
+         material and colour options, then tips for installation. */ ""}
+      ${sizes.length ? `<div class="block sizes-block">
+        <h2>Sizes</h2>
+        <table>${sizes.map((s, i) =>
+          `<tr class="${noPrice ? "" : "sz"}" data-i="${i}"><td>${esc(s.label)}</td><td>${esc(s.dims)}</td><td>${s.fixings ? esc(s.fixings) + (s.each ? " fixings each" : " fixings") : ""}</td></tr>`).join("")}
+          <tr><td>Customised</td><td>On request</td><td></td></tr>
+        </table>
+      </div>` : `<div class="block sizes-block"><h2>Sizes</h2><table><tr><td>Customised</td><td>On request</td><td></td></tr></table></div>`}
+
+      ${noPrice ? "" : `
+      <div class="pricing" id="pricing">
+        <p class="plab">${priced ? "Pricing" : "Your quote"}</p>
+        <p class="phint" id="phint">${priced ? "Choose a finish, then enter your postcode to see pricing for your area." : "Choose a finish and a size."}</p>
+        <div class="finishes" id="finishes">
+          ${cortenOnly ? "" : `<button class="chip" type="button" data-fin="Aluminium — Powder Coated">Aluminium — Powder Coated</button>`}
+          <button class="chip" type="button" data-fin="Natural Corten Steel">Natural Corten Steel</button>
+        </div>
+        ${priced ? `<form id="pcForm" autocomplete="off">
+          <input id="pcIn" inputmode="numeric" maxlength="4" placeholder="Postcode" aria-label="Postcode" />
+          <button class="go" type="submit">Show pricing</button>
+        </form>` : ""}
+        <p class="perr" id="perr"></p>
+        ${priced ? `<table class="ptable" id="ptable" hidden>${sizes.map((s, i) =>
+          `<tr class="pz" data-i="${i}"><td>${esc(s.label)}</td><td>${esc(s.dims)}</td><td class="price" data-i="${i}"></td></tr>`).join("")}</table>` : ""}
+        <p class="pnote" id="pnote" hidden>Fixings &amp; freight to be confirmed.</p>
+        <button class="addq" id="addQ" type="button" disabled>Add to quote</button>
+        <p class="aqhint" id="aqhint">Choose a finish and a size to add to your quote.</p>
+        <a class="toquote" id="toQuote" href="/#contact" hidden>Go to your quote &rarr;</a>
+      </div>`}
+
       <details class="opener">
         <summary>Material and colour options</summary>
         <div class="inner">
@@ -517,37 +552,6 @@ footer .back:hover{color:var(--clay-lit);border-color:var(--clay-lit)}
         <a class="btn" href="/#contact">Enquire</a>
         ${pinHref ? `<a class="btn btn-pin" data-item="${esc(name)}" href="${pinHref}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${PIN_PATH}"/></svg>Save to Pinterest</a>` : ""}
       </div>
-
-      ${sizes.length ? `<div class="block sizes-block">
-        <h2>Sizes</h2>
-        <table>${sizes.map((s, i) =>
-          `<tr class="${noPrice ? "" : "sz"}" data-i="${i}"><td>${esc(s.label)}</td><td>${esc(s.dims)}</td><td>${s.fixings ? esc(s.fixings) + (s.each ? " fixings each" : " fixings") : ""}</td><td class="price" data-i="${i}"></td></tr>`).join("")}
-          <tr><td>Customised</td><td>On request</td><td></td><td class="price"></td></tr>
-        </table>
-      </div>` : `<div class="block sizes-block"><h2>Sizes</h2><table><tr><td>Customised</td><td>On request</td><td></td></tr></table></div>`}
-
-      <div class="cta cta-price">
-        ${priced ? `<button class="btn solid" id="seePricing" type="button">See pricing</button>` : ""}
-      </div>
-      ${noPrice ? "" : `
-      <div class="pricing" id="pricing"${priced ? " hidden" : ""}>
-        <p class="plab">${priced ? "Pricing" : "Your quote"}</p>
-        <p class="phint" id="phint">${priced ? "Choose a finish, then enter your postcode to see pricing for your area." : "Choose a finish and a size."}</p>
-        <div class="finishes" id="finishes">
-          ${cortenOnly ? "" : `<button class="chip" type="button" data-fin="Aluminium — Powder Coated">Aluminium — Powder Coated</button>`}
-          <button class="chip" type="button" data-fin="Natural Corten Steel">Natural Corten Steel</button>
-        </div>
-        ${priced ? `<form id="pcForm" autocomplete="off">
-          <input id="pcIn" inputmode="numeric" maxlength="4" placeholder="Postcode" aria-label="Postcode" />
-          <button class="go" type="submit">Show pricing</button>
-        </form>` : ""}
-        <p class="perr" id="perr"></p>
-        <p class="pnote" id="pnote" hidden>Prices are shown against each size above. Fixings &amp; freight to be confirmed.</p>
-        <button class="addq" id="addQ" type="button" disabled>Add to quote</button>
-        <p class="aqhint" id="aqhint">Choose a finish and a size to add to your quote.</p>
-        <a class="toquote" id="toQuote" href="/#contact" hidden>Go to your quote &rarr;</a>
-      </div>`}
-      ${priced ? `<p class="gate">Pricing opens once you enter your postcode</p>` : ""}
     </div>
   </div>
 </div>
@@ -575,8 +579,7 @@ ${noPrice ? "" : `<script>
   var checkWA = ${checkWA.toString()};
   var getState = ${getState.toString()};
   var KEY = "roj_postcode";
-  var open = document.getElementById("seePricing");
-  var box  = document.getElementById("pricing");
+  var ptab = document.getElementById("ptable");
   var hint = document.getElementById("phint");
   var errE = document.getElementById("perr");
   var note = document.getElementById("pnote");
@@ -585,7 +588,7 @@ ${noPrice ? "" : `<script>
   var chips= [].slice.call(document.querySelectorAll("#finishes .chip"));
   var cells= [].slice.call(document.querySelectorAll("td.price[data-i]"));
   var finish = null, info = null, size = null;
-  var rows = [].slice.call(document.querySelectorAll("tr.sz"));
+  var rows = [].slice.call(document.querySelectorAll("tr.sz, tr.pz"));
   var addQ = document.getElementById("addQ");
   var aqh  = document.getElementById("aqhint");
   var toQ  = document.getElementById("toQuote");
@@ -595,15 +598,16 @@ ${noPrice ? "" : `<script>
 
   var PRICED = ${priced ? "true" : "false"};
   function paint(){
-    if (!PRICED) { cells.forEach(function(c){ c.textContent = ""; }); note.hidden = true; return; }
-    if (!locked() || !finish) { cells.forEach(function(c){ c.textContent = ""; }); note.hidden = true; return; }
+    // Never a price before a postcode. Both finishes cost the same, so the
+    // finish is only needed for the quote, not to see the prices.
+    if (!PRICED || !locked()) { cells.forEach(function(c){ c.textContent = ""; }); if (ptab) ptab.hidden = true; note.hidden = true; return; }
     cells.forEach(function(c){
       var row = SIZES[+c.dataset.i] || {};
       var v = info.isWA ? row.wa : row.other;
       c.textContent = (v || v === 0) ? "A$" + Number(v).toLocaleString() : "POA";
     });
+    ptab.hidden = false;
     note.hidden = false;
-    hint.hidden = true;
   }
   function setHint(){
     var one = chips.length === 1;
@@ -614,7 +618,7 @@ ${noPrice ? "" : `<script>
       // The work is made for the whole country.
       form.hidden = true;
       hint.textContent = one ? "" : "Choose a finish.";
-      if (one) hint.hidden = true;
+      if (one || finish) hint.hidden = true;
     } else {
       form.hidden = false;
       hint.textContent = one ? "Enter your postcode to see pricing for your area."
@@ -624,29 +628,25 @@ ${noPrice ? "" : `<script>
   // A range made in one finish only — Corten — has nothing to choose between,
   // so it is chosen already rather than asking.
   if (chips.length === 1) { finish = chips[0].dataset.fin; chips[0].classList.add("sel"); }
-  if (open) open.addEventListener("click", function(){
-    box.hidden = false;
-    if (size === null && rows.length) { size = 0; rows[0].classList.add("sel"); }
-    setHint(); paint(); addState();
-    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    if (!locked()) setTimeout(function(){ input.focus(); }, 350);
-  });
+  function pick(i){
+    size = i;
+    rows.forEach(function(x){ x.classList.toggle("sel", +x.dataset.i === i); });
+  }
   chips.forEach(function(c){
     c.addEventListener("click", function(){
       finish = c.dataset.fin;
       chips.forEach(function(x){ x.classList.toggle("sel", x === c); });
-      errE.textContent = ""; paint();
+      errE.textContent = ""; if (!PRICED || locked()) hint.hidden = true; paint();
       if (typeof addState === "function") addState();
     });
   });
   if (form) form.addEventListener("submit", function(e){
     e.preventDefault();
-    if (!finish) { errE.textContent = "Select a finish first."; return; }
     var v = (input.value || "").trim();
     if (!/^\\d{4}$/.test(v)) { errE.textContent = "Enter a 4-digit Australian postcode."; return; }
     info = { postcode: v, isWA: checkWA(v), state: getState(v), isAdmin: false };
     try { localStorage.setItem(KEY, JSON.stringify(info)); } catch (err) { /* private browsing */ }
-    errE.textContent = ""; form.hidden = true; paint();
+    errE.textContent = ""; setHint(); paint();
   });
 
   // Add to quote — the same basket the galleries and the contact form use,
@@ -661,9 +661,7 @@ ${noPrice ? "" : `<script>
   }
   rows.forEach(function(tr){
     tr.addEventListener("click", function(){
-      size = +tr.dataset.i;
-      rows.forEach(function(x){ x.classList.toggle("sel", x === tr); });
-      if (box && box.hidden) { box.hidden = false; setHint(); paint(); }
+      pick(+tr.dataset.i);
       addState();
     });
   });
@@ -683,7 +681,8 @@ ${noPrice ? "" : `<script>
     toQ.hidden = false;
     setTimeout(function(){ addQ.classList.remove("added"); addQ.textContent = "Add to quote"; }, 2200);
   });
-  addState();
+  if (rows.length) pick(0);
+  setHint(); paint(); addState();
 })();
 </script>`}
 </body>
